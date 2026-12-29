@@ -12,6 +12,18 @@ saves the files; Home, the editor panels, team pages and presentations are scree
 - **Work offline.** A studio without a server, for files that stay on your computer.
 - **Claude.** An MCP server for Claude Code and Claude Desktop that reads and draws in the open design.
 
+<img src="docs/images/editor.png" alt="The editor with three screens of a travel app: layers on the left, tools at the bottom, design settings on the right">
+
+| Start window | Home |
+|---|---|
+| <img src="docs/images/start.png" alt="The start window with one workspace, a place to drop .fig files, and the connection to Claude"> | <img src="docs/images/home.png" alt="Home of a team with three projects and six design files"> |
+
+| Prototype | Presentation |
+|---|---|
+| <img src="docs/images/prototype.png" alt="Two connections between three screens, with the interaction of the chosen picture on the right"> | <img src="docs/images/presentation.png" alt="A presentation of the second screen, with all four screens listed on the left"> |
+
+These are the real screens of version 2.4.1, pictured in development builds. The team and its designs are samples.
+
 This is a vibe coder's product: the ideas and decisions come from a person, and the code was written with AI, using
 Claude Code.
 
