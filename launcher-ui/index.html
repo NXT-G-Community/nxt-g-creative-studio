@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXT-G Creative Studio</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<header class="titlebar" data-tauri-drag-region>
+  <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+  <h1>NXT-G Creative Studio</h1>
+</header>
+
+<main>
+  <div class="toolbar">
+    <h2>Workspaces</h2>
+    <span class="count sr" id="count" role="status"></span>
+    <div class="search" id="search-box" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="field" id="search" type="search" placeholder="Find a workspace" aria-label="Find a workspace" autocomplete="off" spellcheck="false">
+    </div>
+    <button type="button" class="icon-btn" id="refresh" aria-label="Check all servers" title="Check all servers" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+    <button type="button" class="btn primary" id="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add workspace</button>
+  </div>
+  <div id="load-error"></div>
+  <ul class="cards" id="cards" role="list" aria-label="Workspaces"></ul>
+  <p class="muted" id="no-match" hidden></p>
+
+  <div class="tools">
+    <section class="droparea" aria-labelledby="drop-heading">
+      <div><h3 id="drop-heading">Drop .fig files here</h3><p>They become editable designs. Penpot files work too.</p></div>
+      <button type="button" class="btn" id="import"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Choose files</button>
+    </section>
+    <section class="claude on-ink" id="mcp" aria-labelledby="mcp-text">
+      <div class="head"><h3 role="status" id="mcp-text">Claude</h3><span class="dot" aria-hidden="true"></span></div>
+      <p id="mcp-canvases">Checking the connection</p>
+      <div class="foot">
+        <button type="button" class="btn quiet" id="copy-config"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy Claude config</span></button>
+        <button type="button" class="btn quiet" id="mcp-more" aria-haspopup="dialog" aria-expanded="false">Connect</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="status">
+    <button type="button" id="version">Version</button>
+    <span class="grow"></span>
+    <button type="button" id="open-keys">Keyboard shortcuts</button>
+    <button type="button" id="open-settings">Settings</button>
+  </footer>
+</main>
+
+<dialog id="form-dialog" aria-labelledby="form-title">
+  <form class="sheet" id="form" novalidate>
+    <header>
+      <div><h2 id="form-title"></h2></div>
+      <button type="button" class="icon-btn" id="form-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="body">
+      <div class="group">
+        <label for="f-name">Name</label>
+        <div class="name-row">
+          <span class="mark" id="f-tile" aria-hidden="true"></span>
+          <input class="field" id="f-name" maxlength="80" autocomplete="off" placeholder="Design team" aria-describedby="f-name-error">
+        </div>
+        <p class="error" id="f-name-error" hidden></p>
+      </div>
+      <fieldset class="group">
+        <legend>Color</legend>
+        <div class="swatches" id="f-colors"></div>
+      </fieldset>
+      <div class="group" id="f-server">
+        <label for="f-url">Server address</label>
+        <div class="with-button">
+          <input class="field" id="f-url" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="https://design.example.com" aria-describedby="f-url-error f-url-hint">
+          <button type="button" class="btn" id="f-test">Test</button>
+        </div>
+        <p class="error" id="f-url-error" hidden></p>
+        <p class="hint" id="f-url-hint">Without http:// or https://, the app uses https://.</p>
+        <div id="f-health" role="status"></div>
+      </div>
+      <details class="fold" id="f-headers">
+        <summary><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>Custom HTTP headers<span class="aside" id="f-headers-count"></span></summary>
+        <div>
+          <p class="hint">Sent with every request to this server, for example the service token of an access proxy. The workspace then opens through a small proxy on this computer. Values are saved unencrypted in the settings file of this app.</p>
+          <div id="f-header-rows"></div>
+          <p class="error" id="f-headers-error" role="alert" hidden></p>
+          <div><button type="button" class="btn small" id="f-add-header"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add header</button></div>
+        </div>
+      </details>
+      <p class="hint" id="f-open-note" hidden>This workspace is open. Its windows close when you save a new address or new headers.</p>
+      <div id="f-error"></div>
+    </div>
+    <footer>
+      <button type="button" class="btn quiet" id="f-cancel">Cancel</button>
+      <button type="submit" class="btn primary" id="f-save"></button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="import-dialog" class="whole" aria-labelledby="import-title">
+  <div class="stage ink"><canvas id="import-stage" aria-hidden="true"></canvas><div class="titlebar on-ink" data-tauri-drag-region><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>NXT-G Creative Studio</div></div>
+  <div class="work">
+    <div class="titlebar"></div>
+    <header>
+      <div><h2 id="import-title" tabindex="-1"></h2><p id="import-subtitle"></p></div>
+      <button type="button" class="icon-btn" id="import-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="body" id="import-body"></div>
+    <footer id="import-footer"></footer>
+  </div>
+</dialog>
+
+<dialog id="confirm-dialog" class="slim" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <div class="sheet">
+    <header><div><h2 id="confirm-title"></h2></div></header>
+    <div class="body">
+      <div class="prose" id="confirm-text"></div>
+      <label class="option" id="confirm-option" hidden><input type="checkbox" id="confirm-check"><span><strong id="confirm-option-label"></strong><span id="confirm-option-hint"></span></span></label>
+      <div id="confirm-error"></div>
+    </div>
+    <footer>
+      <button type="button" class="btn quiet" id="confirm-cancel"></button>
+      <button type="button" class="btn" id="confirm-ok"></button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog id="settings-dialog" class="slim" aria-labelledby="settings-title">
+  <div class="sheet">
+    <header><div><h2 id="settings-title">Settings</h2></div><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <div class="body">
+      <div class="setting"><div><strong id="s-theme-label">Appearance</strong><p>Colors of this window</p></div>
+        <div class="segments" id="s-theme" role="radiogroup" aria-labelledby="s-theme-label">
+          <label><input type="radio" name="theme" value="system"><span>System</span></label><label><input type="radio" name="theme" value="light"><span>Light</span></label><label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div></div>
+      <label class="setting" id="s-start-row"><div><strong>Start with Windows</strong><p>Opens in the background, so that Claude can work at once</p></div><input type="checkbox" role="switch" class="switch" id="s-start"></label>
+      <label class="setting"><div><strong>Look for new versions</strong><p>Downloads them quietly and asks before the restart</p></div><input type="checkbox" role="switch" class="switch" id="s-updates"></label>
+      <div class="setting"><div><strong id="s-version"></strong><p id="s-update-text" role="status"></p></div><button type="button" class="btn" id="s-check">Check now</button></div>
+      <p class="hint">“Work offline” uses the Penpot editor 2.20.0 by Kaleidos, under the Mozilla Public License 2.0. Its source: github.com/penpot/penpot. NXT-G Creative Studio is a separate product and not made by the Penpot team.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="keys-dialog" class="slim" aria-labelledby="keys-title">
+  <div class="sheet">
+    <header><div><h2 id="keys-title">Keyboard shortcuts</h2></div><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <div class="body"><ul class="keys" id="keys" role="list"></ul></div>
+  </div>
+</dialog>
+
+<dialog id="moment-dialog" class="split" aria-labelledby="moment-title">
+  <div class="pair"><div class="stage" id="moment-side"><canvas id="moment-stage" aria-hidden="true"></canvas></div>
+  <div class="text">
+    <h2 id="moment-title" tabindex="-1"></h2><p id="moment-text"></p>
+    <ul id="moment-facts" role="list"></ul>
+    <footer id="moment-footer"></footer>
+  </div></div>
+</dialog>
+
+<div class="sheetlet" id="mcp-panel" popover role="dialog" aria-labelledby="mcp-panel-title"></div>
+<div class="menu" id="menu" popover role="menu"></div>
+<div class="drop on-ink" id="drop" popover="manual"><canvas id="drop-stage" aria-hidden="true"></canvas><div><strong class="display" id="drop-title"></strong><p id="drop-text"></p></div></div>
+<div class="titlebar window-bar" id="window-bar" popover="manual" data-tauri-drag-region><div class="winbtns"></div></div>
+<div class="toasts" id="toasts" popover="manual" aria-live="polite" aria-relevant="additions"></div>
+
+<script src="icons.js"></script>
+<script src="bars3d.js"></script>
+<script src="stage.js"></script>
+<script src="launcher.js"></script>
+</body>
+</html>

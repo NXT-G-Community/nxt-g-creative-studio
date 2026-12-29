@@ -1,0 +1,36 @@
+# NXT-G Creative Studio MCP. Copy .env.example to .env and set your Penpot address first.
+name: studio-mcp
+services:
+  studio-mcp:
+    build:
+      context: .
+      args: { PENPOT_VERSION: "${PENPOT_VERSION:-2.20.0}" }
+    image: nxt-g-creative-studio-mcp:0.1.0
+    init: true
+    restart: unless-stopped
+    environment:
+      PENPOT_URL: "${PENPOT_URL:?Set PENPOT_URL in .env}"
+      STUDIO_MCP_MEMORY_MB: "${STUDIO_MCP_MEMORY_MB:-600}"
+      STUDIO_MCP_TIMEOUT_SECONDS: "${STUDIO_MCP_TIMEOUT_SECONDS:-120}"
+      PENPOT_PUBLIC_URL: "${PENPOT_PUBLIC_URL:-${PENPOT_URL}}"
+      STUDIO_MCP_ALLOWED_HOSTS: "${STUDIO_MCP_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      STUDIO_MCP_PUBLIC_URL: "${STUDIO_MCP_PUBLIC_URL:-}"
+      STUDIO_MCP_SECRET: "${STUDIO_MCP_SECRET:-}"
+      STUDIO_MCP_REDIRECTS: "${STUDIO_MCP_REDIRECTS:-}"
+      STUDIO_MCP_MAX_FILES: "${STUDIO_MCP_MAX_FILES:-1}"
+      STUDIO_MCP_IDLE_SECONDS: "${STUDIO_MCP_IDLE_SECONDS:-600}"
+    ports: ["127.0.0.1:${STUDIO_MCP_PORT:-4410}:4410"] # only this computer; put a web server with HTTPS in front of it for others
+    networks: [studio]          # its own network: the Penpot database and cache cannot be reached from here
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: "${STUDIO_MCP_CONTAINER_MEMORY:-1300m}"
+    memswap_limit: "${STUDIO_MCP_CONTAINER_MEMORY:-1300m}"
+    pids_limit: 150
+    cpus: "${STUDIO_MCP_CPUS:-1.5}"
+    oom_score_adj: 800          # when memory runs out, this stops before Penpot does
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "3" } }
+networks:
+  studio: {}

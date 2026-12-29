@@ -1,0 +1,30 @@
+# Settings with secrets
+.env
+.env.*
+!.env.example
+# The private key that signs updates. Never commit it.
+/.keys/
+*.key
+# Fetched by scripts/fetch-offline-frontend.*
+/penpot-frontend/
+# Parts of Penpot that the MCP server is built from
+/studio-mcp/vendor/
+# Finished builds
+/dist/
+node_modules/
+# Local settings and notes
+/.claude/
+/.mcp.json
+/CLAUDE.md
+CLAUDE.local.md
+*.log
+# The set-up of your own server
+/docker-compose*.y*ml
+compose.override.y*ml
+docker-compose.override.y*ml
+*.pem
+# Data of the application, with addresses and tokens
+workspaces.json
+mcp-endpoint.json
+# Designs
+*.fig

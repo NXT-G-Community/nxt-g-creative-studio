@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nxt-g-creative-studio": {
+      "command": "C:\\Users\\YOU\\AppData\\Local\\Programs\\NXT-G Creative Studio\\nxt-g-mcp.exe",
+      "args": []
+    }
+  }
+}

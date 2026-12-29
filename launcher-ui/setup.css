@@ -1,0 +1,68 @@
+/* The setup window: one stage from edge to edge, and the mark is built while the steps go on. */
+body { overflow: hidden; background: #17171B; }
+#frame { height: 100%; background: #F1EDE4; transition: background-color 500ms; }
+#frame.on-ink { background: #17171B; color: var(--onink); }
+header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 12px; height: 84px; padding-left: 40px; color: var(--soft); }
+.on-ink header { color: var(--oninksoft); }
+header .logo { width: 20px; height: 20px; color: var(--lead); }
+header > span, header .logo { pointer-events: none; }
+header .winbtns { align-self: flex-start; height: 44px; }
+main { position: absolute; left: 40px; top: 88px; width: 392px; height: 416px; display: flex; flex-direction: column; justify-content: center; }
+main > * { animation: enter 420ms cubic-bezier(.2, .8, .2, 1) backwards; }
+main > :nth-child(2) { animation-delay: 60ms; } main > :nth-child(3) { animation-delay: 120ms; } main > :nth-child(4) { animation-delay: 180ms; }
+@keyframes enter { from { opacity: 0; translate: 0 12px; } }
+h1 { font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -1.3px; text-wrap: balance; }
+h1:focus { outline: none; }
+.lead { max-width: 350px; margin-top: 12px; font-size: 15px; line-height: 24px; color: var(--soft); }
+.on-ink .lead { color: var(--oninksoft); }
+footer { position: absolute; left: 40px; right: 40px; bottom: 28px; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.actions .muted { margin-right: 12px; }
+.on-ink .muted { color: var(--oninksoft); }
+.actions .btn { min-height: 44px; padding: 10px 22px; }
+
+.versions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+.versions span { color: var(--oninksoft); }
+.versions strong { display: block; font-size: 32px; line-height: 40px; font-weight: 400; letter-spacing: -.9px; }
+.versions .icon { width: 24px; height: 24px; color: var(--oninksoft); }
+
+.options { margin-top: 20px; }
+.option { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+label.option { cursor: pointer; }
+.option div { flex: 1; min-width: 0; }
+.option strong { display: block; font-weight: 500; }
+.option small { display: block; overflow: hidden; font-size: 11px; line-height: 16px; color: var(--soft); text-overflow: ellipsis; white-space: nowrap; }
+
+.parts { margin-top: 24px; }
+.parts li { display: flex; align-items: center; gap: 14px; height: 32px; color: var(--oninksoft); }
+.parts i { width: 28px; height: 6px; border-radius: 3px; background: var(--inkline); transition: background-color 240ms; }
+.parts .done i { background: var(--part); }
+.parts .done, .parts .now { color: var(--onink); }
+.parts .now { font-weight: 500; }
+.parts span { flex: 1; }
+.parts code { font-variant-numeric: tabular-nums; }
+.parts .icon { color: var(--oninksoft); }
+
+.problem { display: flex; gap: 12px; max-width: 350px; margin-top: 24px; padding: 12px 16px; border-radius: 12px; background: var(--dangersoft); color: var(--t-danger); overflow-wrap: anywhere; }
+.problem .icon { margin-top: 2px; }
+.problem.calm { background: var(--stone); color: var(--text); }
+.keep { margin-top: 24px; align-items: flex-start; max-width: 350px; }
+.keep input { margin-top: 2px; }
+.keep small { display: block; font-size: 12px; line-height: 18px; color: var(--soft); }
+
+/* The small window of an update */
+.small main { left: 48px; top: 40px; width: 300px; height: auto; justify-content: flex-start; }
+.small h1 { font-size: 32px; line-height: 40px; letter-spacing: -.9px; }
+.small .lead { margin-top: 6px; }
+.small header { padding: 0; }
+/* Only the page of a problem is light here. Its buttons need the room below the mark. */
+.small #frame:not(.on-ink) #stage { transform: translateY(-32px); }
+.small header .logo, .small header > span, .small header .winbtns { display: none; }
+.small footer { left: 48px; right: 48px; bottom: 34px; }
+
+dialog { width: 640px; height: 480px; padding: 28px 32px; border: 0; border-radius: 16px; background: var(--default); color: var(--text); box-shadow: var(--shadow); }
+dialog::backdrop { background: #17171B80; }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; }
+dialog h2 { font-size: 16px; line-height: 24px; }
+dialog pre { margin: 0; overflow: auto; white-space: pre-wrap; font-size: 11px; line-height: 16px; color: var(--soft); user-select: text; scrollbar-width: thin; }
+dialog > div { text-align: right; }

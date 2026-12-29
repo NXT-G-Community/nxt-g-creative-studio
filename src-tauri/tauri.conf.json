@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NXT-G Creative Studio",
+  "mainBinaryName": "nxt-g-studio",
+  "version": "2.4.1",
+  "identifier": "dev.nxt-g.creative-studio",
+  "build": {
+    "frontendDist": "../launcher-ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "launcher",
+        "create": false,
+        "title": "NXT-G Creative Studio",
+        "url": "index.html",
+        "width": 1120,
+        "height": 760,
+        "minWidth": 420,
+        "minHeight": 520,
+        "center": true,
+        "preventOverflow": true,
+        "browserAcceleratorKeys": false,
+        "backgroundColor": "#F1EDE4",
+        "dragDropEnabled": true,
+        "decorations": false,
+        "shadow": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self' 'wasm-unsafe-eval'",
+        "worker-src": "'self' blob:",
+        "connect-src": "'self' ipc: http://ipc.localhost",
+        "img-src": "'self' data: blob:",
+        "font-src": "'self' data:",
+        "style-src": "'self' 'unsafe-inline'",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "frame-ancestors": "'none'"
+      },
+      "headers": {
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Cross-Origin-Embedder-Policy": "require-corp",
+        "Cross-Origin-Resource-Policy": "same-origin",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "capabilities": [
+        "launcher",
+        "setup"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "category": "GraphicsAndDesign",
+    "fileAssociations": [
+      {
+        "ext": [
+          "fig"
+        ],
+        "name": "Figma Design File",
+        "description": "Figma design file",
+        "mimeType": "application/x-figma",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [
+          "penpot"
+        ],
+        "name": "Penpot File",
+        "description": "Penpot design file",
+        "mimeType": "application/x-penpot",
+        "role": "Editor",
+        "rank": "Default"
+      }
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "libayatana-appindicator3-1"
+        ]
+      }
+    }
+  }
+}

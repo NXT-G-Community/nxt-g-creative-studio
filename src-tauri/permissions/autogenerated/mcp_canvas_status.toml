@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mcp-canvas-status"
+description = "Enables the mcp_canvas_status command without any pre-configured scope."
+commands.allow = ["mcp_canvas_status"]
+
+[[permission]]
+identifier = "deny-mcp-canvas-status"
+description = "Denies the mcp_canvas_status command without any pre-configured scope."
+commands.deny = ["mcp_canvas_status"]

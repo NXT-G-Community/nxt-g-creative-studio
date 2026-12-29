@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NXT-G Creative Studio</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<div class="stage" id="frame">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <header data-tauri-drag-region>
+    <svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>NXT-G Creative Studio</span>
+    <div class="winbtns"><button type="button" id="minimize" aria-label="Minimize"><svg class="icon" aria-hidden="true"><use href="#i-minimize"/></svg></button><button type="button" id="close" data-win="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  </header>
+  <main id="content"></main>
+  <footer><div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="actions" id="actions"></div></footer>
+</div>
+<dialog id="license" aria-labelledby="license-title">
+  <h2 id="license-title">License</h2>
+  <pre id="license-text" tabindex="0"></pre>
+  <div><button type="button" class="btn primary" id="license-close">Close</button></div>
+</dialog>
+<script src="icons.js"></script>
+<script src="bars3d.js"></script>
+<script src="stage.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

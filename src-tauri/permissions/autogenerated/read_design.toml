@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-read-design"
+description = "Enables the read_design command without any pre-configured scope."
+commands.allow = ["read_design"]
+
+[[permission]]
+identifier = "deny-read-design"
+description = "Denies the read_design command without any pre-configured scope."
+commands.deny = ["read_design"]

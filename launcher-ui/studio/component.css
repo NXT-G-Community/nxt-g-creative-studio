@@ -1,0 +1,20 @@
+/* Components and styles in the Design tab, and the lists they are chosen from. Tiles, dots and rounds are those of the Assets tab. */
+.of-comp > header { gap: 4px; } .of-comp > header .ib + .ib { margin-left: -4px; } .of-comp > header > .ic, .of-comp > header > .ic + b, .swap-of { color: var(--comp); }
+.swap-of { min-width: 0; height: 24px; display: flex; align-items: center; gap: 4px; margin-left: -4px; padding: 0 4px; border-radius: 5px; } button.swap-of:hover { background: var(--bg2); } .part > header .swap-of b { flex: 0 1 auto; } button.swap-of .ic:last-child { color: var(--soft); }
+.label-of { flex: 0 0 72px; } .of-comp .prop > :is(.sel, .within) { flex: 1 1 0; } .within .txt input { padding-right: 14px; }
+.of-comp > .note-of { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 4px 16px 8px; padding: 0; white-space: pre-line; overflow-wrap: anywhere; } .of-comp > .across:last-child { padding-bottom: 8px; }
+.known-of { padding: 0 8px 8px 16px; } .line-of { height: 24px; display: flex; align-items: center; } .line-of .txt { margin-left: -8px; } .line-of b { flex: 1; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 8px 4px 0; } .pill { max-width: 100%; height: 24px; padding: 0 10px; border-radius: 12px; line-height: 24px; background: var(--bg2); } button.pill:hover { background: var(--bg3); }
+
+/* the name of a style, where its values would be */
+.hush { display: flex; } .prop > .style:has(+ .end) { flex: 1 1 0; min-width: 0; } .of-style { gap: 0; padding: 0; } .of-style > .grow { height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; border-radius: 5px; } .of-style > .grow:disabled { opacity: 1; } .of-style > button.grow:hover:not(:disabled) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--comp) 35%, transparent); }
+.of-style .ag { width: 16px; text-align: center; } .of-style .grow > .cut { flex: 1; } .of-style .late { display: none; visibility: visible; color: var(--comp); } .of-style:is(:hover, :focus-within) .late { display: inline-flex; } .of-style .late:hover:not(:disabled) { background: color-mix(in srgb, var(--comp) 15%, transparent); }
+
+/* lists to choose from */
+.tabs-of { flex: 1; display: flex; margin-left: -8px; } .tabs-of button { height: 24px; display: flex; align-items: center; padding: 0 8px; border-radius: 12px; color: var(--soft); } .tabs-of button:hover { color: var(--text); } .tabs-of button.on { background: var(--bg2); color: var(--text); font-weight: 500; }
+.seek-of { display: flex; align-items: center; gap: 4px; padding: 0 8px 4px 16px; } .seek-of > .txt:last-child { margin-right: 4px; }
+.shelf { position: relative; max-height: calc(100vh - 200px); overflow-y: scroll; overscroll-behavior: contain; } .shelf .space { position: relative; } .shelf .space > * { position: absolute; left: 16px; right: 0; margin: 0; } .shelf .cap { padding: 8px 8px 4px 0; }
+.shelf .pair { left: 12px; display: flex; gap: 8px; } .pair .title-of { justify-content: flex-start; } .tile-of.now .pic-of { box-shadow: 0 0 0 1px var(--comp); } .tile-of.now .cut { color: var(--comp); }
+.shelf .rounds { display: flex; gap: 8px; padding-top: 4px; } .rounds .round-of.now { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--focus); }
+.shelf .one-of { left: 8px; } .style-row { width: 100%; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 5px; } .style-row:hover { background: var(--hover); } .style-row.now { background: var(--chosen); } .style-row .mark { width: 12px; flex: none; display: flex; color: var(--accenttext); }
+.pop .nil { margin: 0; padding: 8px 16px; } .foot-of { margin-top: 8px; padding: 8px 16px 0; border-top: 1px solid var(--line); }

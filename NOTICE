@@ -1,0 +1,87 @@
+NXT-G Creative Studio
+Copyright (c) 2026 the NXT-G Creative Studio authors
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
+distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+The notice above applies to all files of this repository, except where a file or the list below says otherwise.
+
+
+Penpot
+------
+Copyright (c) KALEIDOS SUBSIDIARY SL, Mozilla Public License 2.0
+Source: https://github.com/penpot/penpot/tree/2.20.0
+
+  src-tauri/src/offline_server/binfile.rs            rewritten in Rust after Penpot's code
+  src-tauri/src/offline_server/changes.rs            rewritten in Rust after Penpot's code
+  src-tauri/src/offline_server/changes_geom.rs       rewritten in Rust after Penpot's code
+  src-tauri/src/offline_server/changes_objects.rs    rewritten in Rust after Penpot's code
+  src-tauri/src/offline_server/changes_path.rs       rewritten in Rust after Penpot's code
+  src-tauri/src/offline_server/changes_shape.rs      rewritten in Rust after Penpot's code
+  src-tauri/src/offline_server/changes_tokens.rs     rewritten in Rust after Penpot's code
+  src-tauri/src/offline_server/schema.rs             rewritten in Rust after Penpot's code
+  src-tauri/src/fig_importer/gfonts.txt              list of Google Fonts, shortened from Penpot's
+  src-tauri/src/fig_importer/migrations.txt          names of the data migrations of Penpot
+  src-tauri/src/offline_server/store.rs              names of the data migrations of Penpot (FILE_MIGRATIONS)
+  src-tauri/src/offline_server/files.rs              names of the features of Penpot
+  src-tauri/src/offline_server/tokens.rs             names of the token types of Penpot, and what they become
+  src-tauri/src/fig_importer/text.rs                 names of fonts made the way Penpot makes them
+  src-tauri/src/offline_server/testdata/             a file exported by Penpot, for the tests
+  src-tauri/tests/fixtures/offline/                  answers recorded from a Penpot server
+  studio-mcp/src/penpot-utils.js                     taken from Penpot, with the TypeScript types removed
+
+scripts/fetch-offline-frontend.sh, scripts/fetch-offline-frontend.ps1 and studio-mcp/Dockerfile fetch parts of Penpot
+from its official images. Those parts are not in this repository and stay under Penpot's licence.
+
+
+cuerdas
+-------
+Source: https://github.com/funcool/cuerdas
+
+  src-tauri/src/offline_server/binfile.rs            the table of letters without accents (SLUG_FROM, SLUG_TO)
+  src-tauri/src/fig_importer/text.rs                 the same table
+
+Copyright (c) Andrey Antukh <niwi@niwi.nz>
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Geist and Geist Mono
+--------------------
+SIL Open Font License 1.1, see launcher-ui/fonts/OFL.txt
+
+  launcher-ui/fonts/*.woff2
+
+
+Name and logo
+-------------
+The name NXT-G Creative Studio and its logo (the seven bars and the lettering, as pictures in src-tauri/icons/ and as
+drawn by launcher-ui/icons.js, launcher-ui/bars3d.js, launcher-ui/studio/tabs.js, studio-mcp/src/oauth-pages.mjs and
+scripts/make-icons.sh) are not licensed under the Mozilla Public License. The program code in these files is.
+
+
+Names of others
+---------------
+Penpot, Figma, Claude, Windows and other product names belong to their owners. They are used here only to say what this
+software works with. This project is not made, endorsed or supported by them.

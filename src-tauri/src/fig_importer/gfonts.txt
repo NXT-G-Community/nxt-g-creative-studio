@@ -1,0 +1,1910 @@
+ABeeZee|c0
+ADLaM Display|40
+AR One Sans|1540
+Abel|40
+Abhaya Libre|5540
+Aboreto|40
+Abril Fatface|40
+Abyssinica SIL|40
+Aclonica|40
+Acme|40
+Actor|40
+Adamina|40
+Advent Pro|3ffff
+Afacad Flux|15555
+Afacad|3fc0
+Agbalumo|40
+Agdasima|1040
+Agu Display|40
+Aguafina Script|40
+Akatab|15540
+Akaya Kanadaka|40
+Akaya Telivigala|40
+Akronim|40
+Akshar|1550
+Aladin|40
+Alan Sans|15550
+Alata|40
+Alatsi|40
+Albert Sans|3ffff
+Aldrich|40
+Alef|1040
+Alegreya SC|3f3c0
+Alegreya Sans SC|3f3f3
+Alegreya Sans|3f3f3
+Alegreya|3ffc0
+Aleo|3ffff
+Alex Brush|40
+Alexandria|15555
+Alfa Slab One|40
+Alice|40
+Alike Angular|40
+Alike|40
+Alkalami|40
+Alkatra|1540
+Allan|1040
+Allerta Stencil|40
+Allerta|40
+Allison|40
+Allura|40
+Almarai|5050
+Almendra Display|40
+Almendra SC|40
+Almendra|30c0
+Alumni Sans Collegiate One|c0
+Alumni Sans Inline One|c0
+Alumni Sans Pinstripe|c0
+Alumni Sans SC|3ffff
+Alumni Sans|3ffff
+Amarante|40
+Amaranth|30c0
+Amatic SC|1040
+Amethysta|40
+Amiko|1440
+Amiri Quran|40
+Amiri|30c0
+Amita|1040
+Anaheim|5540
+Ancizar Sans|3ffff
+Ancizar Serif|3fff0
+Andada Pro|ffc0
+Andika|30c0
+Anek Bangla|5555
+Anek Devanagari|5555
+Anek Gujarati|5555
+Anek Gurmukhi|5555
+Anek Kannada|5555
+Anek Latin|5555
+Anek Malayalam|5555
+Anek Odia|5555
+Anek Tamil|5555
+Anek Telugu|5555
+Angkor|40
+Annapurna SIL|1040
+Annie Use Your Telescope|40
+Anonymous Pro|30c0
+Anta|40
+Antic Didone|40
+Antic Slab|40
+Antic|40
+Anton SC|40
+Antonio|1555
+Anton|40
+Anuphan|1555
+Anybody|3ffff
+Aoboshi One|40
+Arapey|c0
+Arbutus Slab|40
+Arbutus|40
+Architects Daughter|40
+Archivo Black|40
+Archivo Narrow|3fc0
+Archivo|3ffff
+Are You Serious|40
+Aref Ruqaa Ink|1040
+Aref Ruqaa|1040
+Arima|1555
+Arimo|3fc0
+Arizonia|40
+Armata|40
+Arsenal SC|30c0
+Arsenal|30c0
+Artifika|40
+Arvo|30c0
+Arya|1040
+Asap Condensed|3fffc
+Asap|3ffff
+Asar|40
+Asimovian|40
+Asset|40
+Assistant|5554
+Asta Sans|5550
+Astloch|1040
+Asul|1040
+Athiti|1554
+Atkinson Hyperlegible Mono|fffc
+Atkinson Hyperlegible Next|fffc
+Atkinson Hyperlegible|30c0
+Atma|1550
+Atomic Age|40
+Aubrey|40
+Audiowide|40
+Autour One|40
+Average Sans|40
+Average|40
+Averia Gruesa Libre|40
+Averia Libre|30f0
+Averia Sans Libre|30f0
+Averia Serif Libre|30f0
+Azeret Mono|3ffff
+B612 Mono|30c0
+B612|30c0
+BBH Sans Bartle|40
+BBH Sans Bogle|40
+BBH Sans Hegarty|40
+BIZ UDGothic|1040
+BIZ UDMincho|1040
+BIZ UDPGothic|1040
+BIZ UDPMincho|1040
+Babylonica|40
+Bacasime Antique|40
+Bad Script|40
+Badeen Display|40
+Bagel Fat One|40
+Bahiana|40
+Bahianita|40
+Bai Jamjuree|3ffc
+Bakbak One|40
+Ballet|40
+Baloo 2|5540
+Baloo Bhai 2|5540
+Baloo Bhaijaan 2|5540
+Baloo Bhaina 2|5540
+Baloo Chettan 2|5540
+Baloo Da 2|5540
+Baloo Paaji 2|5540
+Baloo Tamma 2|5540
+Baloo Tammudu 2|5540
+Baloo Thambi 2|5540
+Balsamiq Sans|30c0
+Balthazar|40
+Bangers|40
+Barlow Condensed|3ffff
+Barlow Semi Condensed|3ffff
+Barlow|3ffff
+Barriecito|40
+Barrio|40
+Basic|40
+Baskervville SC|1540
+Baskervville|3fc0
+Battambang|11051
+Baumans|40
+Bayon|40
+Be Vietnam Pro|3ffff
+Beau Rivage|40
+Bebas Neue|40
+Beiruti|15554
+Belanosima|1440
+Belgrano|40
+Bellefair|40
+Belleza|40
+Bellota Text|30f0
+Bellota|30f0
+BenchNine|1050
+Benne|40
+Bentham|40
+Berkshire Swash|40
+Besley|3ffc0
+Beth Ellen|40
+Bevan|c0
+BhuTuka Expanded One|40
+Big Shoulders Inline|15555
+Big Shoulders Stencil|15555
+Big Shoulders|15555
+Bigelow Rules|40
+Bigshot One|40
+Bilbo Swash Caps|40
+Bilbo|40
+BioRhyme Expanded|5054
+BioRhyme|5554
+Birthstone Bounce|140
+Birthstone|40
+Biryani|15454
+Bitcount Grid Double Ink|15555
+Bitcount Grid Double|15555
+Bitcount Grid Single Ink|15555
+Bitcount Grid Single|15555
+Bitcount Ink|15555
+Bitcount Prop Double Ink|15555
+Bitcount Prop Double|15555
+Bitcount Prop Single Ink|15555
+Bitcount Prop Single|15555
+Bitcount Single Ink|15555
+Bitcount Single|15555
+Bitcount|15555
+Bitter|3ffff
+Black And White Picture|40
+Black Han Sans|40
+Black Ops One|40
+Blaka Hollow|40
+Blaka Ink|40
+Blaka|40
+Blinker|15455
+Bodoni Moda SC|3ffc0
+Bodoni Moda|3ffc0
+Bokor|40
+Boldonse|40
+Bona Nova SC|10c0
+Bona Nova|10c0
+Bonbon|40
+Bonheur Royale|40
+Boogaloo|40
+Borel|40
+Bowlby One SC|40
+Bowlby One|40
+Braah One|40
+Brawler|1040
+Bree Serif|40
+Bricolage Grotesque|5554
+Bruno Ace SC|40
+Bruno Ace|40
+Brygada 1918|3fc0
+Bubblegum Sans|40
+Bubbler One|40
+Buda|10
+Buenard|1540
+Bungee Hairline|40
+Bungee Inline|40
+Bungee Outline|40
+Bungee Shade|40
+Bungee Spice|40
+Bungee Tint|40
+Bungee|40
+Butcherman|40
+Butterfly Kids|40
+Bytesized|40
+Cabin Condensed|1540
+Cabin Sketch|1040
+Cabin|3fc0
+Cactus Classical Serif|40
+Caesar Dressing|40
+Cagliostro|40
+Cairo Play|15554
+Cairo|15554
+Cal Sans|40
+Caladea|30c0
+Calistoga|40
+Calligraffitti|40
+Cambay|30c0
+Cambo|40
+Candal|40
+Cantarell|30c0
+Cantata One|40
+Cantora One|40
+Caprasimo|40
+Capriola|40
+Caramel|40
+Carattere|40
+Cardo|10c0
+Carlito|30c0
+Carme|40
+Carrois Gothic SC|40
+Carrois Gothic|40
+Carter One|40
+Cascadia Code|3ffc
+Cascadia Mono|3ffc
+Castoro Titling|40
+Castoro|c0
+Catamaran|15555
+Caudex|30c0
+Caveat Brush|40
+Caveat|1540
+Cedarville Cursive|40
+Ceviche One|40
+Chakra Petch|3ff0
+Changa One|c0
+Changa|5554
+Chango|40
+Charis SIL|30c0
+Charmonman|1040
+Charm|1040
+Chathura|5051
+Chau Philomene One|c0
+Chela One|40
+Chelsea Market|40
+Chenla|40
+Cherish|40
+Cherry Bomb One|40
+Cherry Cream Soda|40
+Cherry Swash|1040
+Chewy|40
+Chicle|40
+Chilanka|40
+Chiron GoRound TC|15554
+Chiron Hei HK|3fffc
+Chiron Sung HK|3fffc
+Chivo Mono|3ffff
+Chivo|3ffff
+Chocolate Classical Sans|40
+Chokokutai|40
+Chonburi|40
+Cinzel Decorative|11040
+Cinzel|15540
+Clicker Script|40
+Climate Crisis|40
+Coda|4040
+Codystar|50
+Coiny|40
+Combo|40
+Comfortaa|1550
+Comforter Brush|40
+Comforter|40
+Comic Neue|30f0
+Comic Relief|1040
+Coming Soon|40
+Comme|15555
+Commissioner|15555
+Concert One|40
+Condiment|40
+Content|1040
+Contrail One|40
+Convergence|40
+Cookie|40
+Copse|40
+Coral Pixels|40
+Corben|1040
+Corinthia|1040
+Cormorant Garamond|3ff0
+Cormorant Infant|3ff0
+Cormorant SC|1550
+Cormorant Unicase|1550
+Cormorant Upright|1550
+Cormorant|3ff0
+Cossette Texte|1040
+Cossette Titre|1040
+Courgette|40
+Courier Prime|30c0
+Cousine|30c0
+Coustard|10040
+Covered By Your Grace|40
+Crafty Girls|40
+Creepster|40
+Crete Round|c0
+Crimson Pro|3fffc
+Crimson Text|3cc0
+Croissant One|40
+Crushed|40
+Cuprum|3fc0
+Cute Font|40
+Cutive Mono|40
+Cutive|40
+DM Mono|3f0
+DM Sans|3ffff
+DM Serif Display|c0
+DM Serif Text|c0
+Dai Banna SIL|3ff0
+Damion|40
+Dancing Script|1540
+Danfo|40
+Dangrek|40
+Darker Grotesque|15550
+Darumadrop One|40
+David Libre|1140
+Dawning of a New Day|40
+Days One|40
+Dekko|40
+Dela Gothic One|40
+Delicious Handrawn|40
+Delius Swash Caps|40
+Delius Unicase|1040
+Delius|40
+Della Respira|40
+Denk One|40
+Devonshire|40
+Dhurjati|40
+Didact Gothic|40
+Diphylleia|40
+Diplomata SC|40
+Diplomata|40
+Do Hyeon|40
+Dokdo|40
+Domine|1540
+Donegal One|40
+Dongle|1050
+Doppio One|40
+Dorsa|40
+Dosis|5554
+DotGothic16|40
+Doto|15555
+Dr Sugiyama|40
+Duru Sans|40
+DynaPuff|1540
+Dynalight|40
+EB Garamond|ffc0
+Eagle Lake|40
+East Sea Dokdo|40
+Eater|40
+Economica|30c0
+Eczar|5540
+Edu AU VIC WA NT Arrows|1540
+Edu AU VIC WA NT Dots|1540
+Edu AU VIC WA NT Guides|1540
+Edu AU VIC WA NT Hand|1540
+Edu AU VIC WA NT Pre|1540
+Edu NSW ACT Cursive|1540
+Edu NSW ACT Foundation|1540
+Edu NSW ACT Hand Pre|1540
+Edu QLD Beginner|1540
+Edu QLD Hand|1540
+Edu SA Beginner|1540
+Edu SA Hand|1540
+Edu TAS Beginner|1540
+Edu VIC WA NT Beginner|1540
+Edu VIC WA NT Hand Pre|1540
+Edu VIC WA NT Hand|1540
+El Messiri|1540
+Electrolize|40
+Elms Sans|3ffff
+Elsie Swash Caps|10040
+Elsie|10040
+Emblema One|40
+Emilys Candy|40
+Encode Sans Condensed|15555
+Encode Sans Expanded|15555
+Encode Sans SC|15555
+Encode Sans Semi Condensed|15555
+Encode Sans Semi Expanded|15555
+Encode Sans|15555
+Engagement|40
+Englebert|40
+Enriqueta|1540
+Ephesis|40
+Epilogue|3ffff
+Epunda Sans|3fff0
+Epunda Slab|3fff0
+Erica One|40
+Esteban|40
+Estonia|40
+Euphoria Script|40
+Ewert|40
+Exile|40
+Exo 2|3ffff
+Exo|3ffff
+Expletus Sans|3fc0
+Explora|40
+Faculty Glyphic|40
+Fahkwang|3ffc
+Familjen Grotesk|3fc0
+Fanwood Text|c0
+Farro|1150
+Farsan|40
+Fascinate Inline|40
+Fascinate|40
+Faster One|40
+Fasthand|40
+Fauna One|40
+Faustina|fff0
+Federant|40
+Federo|40
+Felipa|40
+Fenix|40
+Festive|40
+Figtree|3fff0
+Finger Paint|40
+Finlandica|3fc0
+Fira Code|1550
+Fira Mono|1140
+Fira Sans Condensed|3ffff
+Fira Sans Extra Condensed|3ffff
+Fira Sans|3ffff
+Fjalla One|40
+Fjord One|40
+Flamenco|50
+Flavors|40
+Fleur De Leah|40
+Flow Block|40
+Flow Circular|40
+Flow Rounded|40
+Foldit|15555
+Fondamento|c0
+Fontdiner Swanky|40
+Forum|40
+Fragment Mono|c0
+Francois One|40
+Frank Ruhl Libre|15550
+Fraunces|3ffff
+Freckle Face|40
+Fredericka the Great|40
+Fredoka|1550
+Freehand|40
+Freeman|40
+Fresca|40
+Frijole|40
+Fruktur|c0
+Fugaz One|40
+Fuggles|40
+Funnel Display|5550
+Funnel Sans|fff0
+Fustat|5554
+Fuzzy Bubbles|1040
+GFS Didot|40
+GFS Neohellenic|30c0
+Ga Maamli|40
+Gabarito|15540
+Gabriela|40
+Gaegu|1050
+Gafata|40
+Gajraj One|40
+Galada|40
+Galdeano|40
+Galindo|40
+Gamja Flower|40
+Gantari|3ffff
+Gasoek One|40
+Gayathri|1041
+Geist Mono|15555
+Geist|15555
+Gelasio|3fc0
+Gemunu Libre|5554
+Genos|3ffff
+Gentium Book Plus|30c0
+Gentium Plus|30c0
+Geologica|15555
+Georama|3ffff
+Geostar Fill|40
+Geostar|40
+Geo|c0
+Germania One|40
+Gideon Roman|40
+Gidole|40
+Gidugu|40
+Gilda Display|40
+Girassol|40
+Give You Glory|40
+Glass Antiqua|40
+Glegoo|1040
+Gloock|40
+Gloria Hallelujah|40
+Glory|ffff
+Gluten|15555
+Goblin One|40
+Gochi Hand|40
+Goldman|1040
+Golos Text|15540
+Google Sans Code|fff0
+Google Sans Flex|40
+Gorditas|1040
+Gothic A1|15555
+Gotu|40
+Goudy Bookletter 1911|40
+Gowun Batang|1040
+Gowun Dodum|40
+Graduate|40
+Grand Hotel|40
+Grandiflora One|40
+Grandstander|3ffff
+Grape Nuts|40
+Gravitas One|40
+Great Vibes|40
+Grechen Fuemen|40
+Grenze Gotisch|15555
+Grenze|3ffff
+Grey Qo|40
+Griffy|40
+Gruppo|40
+Gudea|10c0
+Gugi|40
+Gulzar|40
+Gupter|1140
+Gurajada|40
+Gwendolyn|1040
+Habibi|40
+Hachi Maru Pop|40
+Hahmlet|15555
+Halant|1550
+Hammersmith One|40
+Hanalei Fill|40
+Hanalei|40
+Handjet|15555
+Handlee|40
+Hanken Grotesk|3ffff
+Hanuman|15555
+Happy Monkey|40
+Harmattan|1540
+Headland One|40
+Hedvig Letters Sans|40
+Hedvig Letters Serif|40
+Heebo|15555
+Henny Penny|40
+Hepta Slab|15555
+Herr Von Muellerhoff|40
+Hi Melody|40
+Hina Mincho|40
+Hind Guntur|1550
+Hind Madurai|1550
+Hind Mysuru|1550
+Hind Siliguri|1550
+Hind Vadodara|1550
+Hind|1550
+Holtwood One SC|40
+Homemade Apple|40
+Homenaje|40
+Honk|40
+Host Grotesk|fff0
+Hubballi|40
+Hubot Sans|3fffc
+Huninn|40
+Hurricane|40
+IBM Plex Mono|3fff
+IBM Plex Sans Arabic|1555
+IBM Plex Sans Condensed|3fff
+IBM Plex Sans Devanagari|1555
+IBM Plex Sans Hebrew|1555
+IBM Plex Sans JP|1555
+IBM Plex Sans KR|1555
+IBM Plex Sans Thai Looped|1555
+IBM Plex Sans Thai|1555
+IBM Plex Sans|3fff
+IBM Plex Serif|3fff
+IM Fell DW Pica SC|40
+IM Fell DW Pica|c0
+IM Fell Double Pica SC|40
+IM Fell Double Pica|c0
+IM Fell English SC|40
+IM Fell English|c0
+IM Fell French Canon SC|40
+IM Fell French Canon|c0
+IM Fell Great Primer SC|40
+IM Fell Great Primer|c0
+Iansui|40
+Ibarra Real Nova|3fc0
+Iceberg|40
+Iceland|40
+Imbue|15555
+Imperial Script|40
+Imprima|40
+Inclusive Sans|3ff0
+Inconsolata|15554
+Inder|40
+Indie Flower|40
+Ingrid Darling|40
+Inika|1040
+Inknut Antiqua|15550
+Inria Sans|30f0
+Inria Serif|30f0
+Inspiration|40
+Instrument Sans|3fc0
+Instrument Serif|c0
+Intel One Mono|3ff0
+Inter Tight|3ffff
+Inter|3ffff
+Irish Grover|40
+Island Moments|40
+Istok Web|30c0
+Italiana|40
+Italianno|40
+Itim|40
+Jacquard 12 Charted|40
+Jacquard 12|40
+Jacquard 24 Charted|40
+Jacquard 24|40
+Jacquarda Bastarda 9 Charted|40
+Jacquarda Bastarda 9|40
+Jacques Francois Shadow|40
+Jacques Francois|40
+Jaini Purva|40
+Jaini|40
+Jaldi|1040
+Jaro|40
+Jersey 10 Charted|40
+Jersey 10|40
+Jersey 15 Charted|40
+Jersey 15|40
+Jersey 20 Charted|40
+Jersey 20|40
+Jersey 25 Charted|40
+Jersey 25|40
+JetBrains Mono|ffff
+Jim Nightshade|40
+Joan|40
+Jockey One|40
+Jolly Lodger|40
+Jomhuria|40
+Jomolhari|40
+Josefin Sans|3fff
+Josefin Slab|3fff
+Jost|3ffff
+Joti One|40
+Jua|40
+Judson|10c0
+Julee|40
+Julius Sans One|40
+Junge|40
+Jura|1550
+Just Another Hand|40
+Just Me Again Down Here|40
+K2D|ffff
+Kablammo|40
+Kadwa|1040
+Kaisei Decol|1140
+Kaisei HarunoUmi|1140
+Kaisei Opti|1140
+Kaisei Tokumin|5140
+Kalam|1050
+Kalnia Glaze|1555
+Kalnia|1555
+Kameron|1540
+Kanchenjunga|1540
+Kanit|3ffff
+Kantumruy Pro|3fff
+Kapakana|50
+Karantina|1050
+Karla Tamil Inclined|1040
+Karla Tamil Upright|1040
+Karla|fffc
+Karma|1550
+Katibeh|40
+Kaushan Script|40
+Kavivanar|40
+Kavoon|40
+Kay Pho Du|1540
+Kdam Thmor Pro|40
+Keania One|40
+Kedebideri|15540
+Kelly Slab|40
+Kenia|40
+Khand|1550
+Khmer|40
+Khula|5450
+Kings|40
+Kirang Haerang|40
+Kite One|40
+Kiwi Maru|150
+Klee One|440
+Knewave|40
+KoHo|3ffc
+Kodchasan|3ffc
+Kode Mono|1540
+Koh Santepheap|11051
+Kolker Brush|40
+Konkhmer Sleokchher|40
+Kosugi Maru|40
+Kosugi|40
+Kotta One|40
+Koulen|40
+Kranky|40
+Kreon|1550
+Kristi|40
+Krona One|40
+Krub|3ffc
+Kufam|3ffc0
+Kulim Park|3cfc
+Kumar One Outline|40
+Kumar One|40
+Kumbh Sans|15555
+Kurale|40
+LXGW Marker Gothic|40
+LXGW WenKai Mono TC|1050
+LXGW WenKai TC|1050
+La Belle Aurore|40
+Labrada|3ffff
+Lacquer|40
+Laila|1550
+Lakki Reddy|40
+Lalezar|40
+Lancelot|40
+Langar|40
+Lateef|5554
+Lato|330f3
+Lavishly Yours|40
+League Gothic|40
+League Script|40
+League Spartan|15555
+Leckerli One|40
+Ledger|40
+Lekton|10c0
+Lemonada|1550
+Lemon|40
+Lexend Deca|15555
+Lexend Exa|15555
+Lexend Giga|15555
+Lexend Mega|15555
+Lexend Peta|15555
+Lexend Tera|15555
+Lexend Zetta|15555
+Lexend|15555
+Libertinus Keyboard|40
+Libertinus Math|40
+Libertinus Mono|40
+Libertinus Sans|10c0
+Libertinus Serif Display|40
+Libertinus Serif|3cc0
+Libre Barcode 128 Text|40
+Libre Barcode 128|40
+Libre Barcode 39 Extended Text|40
+Libre Barcode 39 Extended|40
+Libre Barcode 39 Text|40
+Libre Barcode 39|40
+Libre Barcode EAN13 Text|40
+Libre Baskerville|3fc0
+Libre Bodoni|3fc0
+Libre Caslon Display|40
+Libre Caslon Text|10c0
+Libre Franklin|3ffff
+Licorice|40
+Life Savers|5040
+Lilita One|40
+Lily Script One|40
+Limelight|40
+Linden Hill|c0
+Linefont|15555
+Lisu Bosa|3fffc
+Literata|3fffc
+Liter|40
+Liu Jian Mao Cao|40
+Livvic|33fff
+Lobster Two|30c0
+Lobster|40
+Londrina Outline|40
+Londrina Shadow|40
+Londrina Sketch|40
+Londrina Solid|10051
+Long Cang|40
+Lora|3fc0
+Love Light|40
+Love Ya Like A Sister|40
+Loved by the King|40
+Lovers Quarrel|40
+Luckiest Guy|40
+Lugrasimo|40
+Lumanosimo|40
+Lunasima|1040
+Lusitana|1040
+Lustria|40
+Luxurious Roman|40
+Luxurious Script|40
+M PLUS 1 Code|1555
+M PLUS 1p|15151
+M PLUS 1|15555
+M PLUS 2|15555
+M PLUS Code Latin|1555
+M PLUS Rounded 1c|15151
+Ma Shan Zheng|40
+Macondo Swash Caps|40
+Macondo|40
+Mada|15554
+Madimi One|40
+Magra|1040
+Maiden Orange|40
+Maitree|1554
+Major Mono Display|40
+Mako|40
+Mali|3ffc
+Mallanna|40
+Maname|40
+Mandali|40
+Manjari|1041
+Manrope|5554
+Mansalva|40
+Manuale|fff0
+Manufacturing Consent|40
+Marcellus SC|40
+Marcellus|40
+Marck Script|40
+Margarine|40
+Marhey|1550
+Markazi Text|1540
+Marko One|40
+Marmelad|40
+Martel Sans|15454
+Martel|15454
+Martian Mono|5555
+Marvel|30c0
+Matangi|15550
+Mate SC|40
+Matemasie|40
+Material Icons Outlined|40
+Material Icons Round|40
+Material Icons Sharp|40
+Material Icons Two Tone|40
+Material Icons|40
+Material Symbols Outlined|1555
+Material Symbols Rounded|1555
+Material Symbols Sharp|1555
+Material Symbols|1555
+Mate|c0
+Maven Pro|15540
+McLaren|40
+Mea Culpa|40
+Meddon|40
+MedievalSharp|40
+Medula One|40
+Meera Inimai|40
+Megrim|40
+Meie Script|40
+Menbere|1555
+Meow Script|40
+Merienda|15550
+Merriweather Sans|fff0
+Merriweather|3fff0
+Metal Mania|40
+Metal|40
+Metamorphous|40
+Metrophobic|40
+Michroma|40
+Micro 5 Charted|40
+Micro 5|40
+Milonga|40
+Miltonian Tattoo|40
+Miltonian|40
+Mina|1040
+Mingzat|40
+Miniver|40
+Miriam Libre|1540
+Mirza|1540
+Miss Fajardose|40
+Mitr|1554
+Mochiy Pop One|40
+Mochiy Pop P One|40
+Modak|40
+Modern Antiqua|40
+Moderustic|5550
+Mogra|40
+Mohave|3ff0
+Moirai One|40
+Molengo|40
+Molle|80
+Momo Signature|40
+Momo Trust Display|40
+Momo Trust Sans|5554
+Mona Sans|3fffc
+Monda|1540
+Monofett|40
+Monomakh|40
+Monomaniac One|40
+Monoton|40
+Monsieur La Doulaise|40
+Montaga|40
+Montagu Slab|1555
+MonteCarlo|40
+Montez|40
+Montserrat Alternates|3ffff
+Montserrat Underline|3ffff
+Montserrat|3ffff
+Moo Lah Lah|40
+Mooli|40
+Moon Dance|40
+Moulpali|40
+Moul|40
+Mountains of Christmas|1040
+Mouse Memoirs|40
+Mozilla Headline|1554
+Mozilla Text|1554
+Mr Bedfort|40
+Mr Dafoe|40
+Mr De Haviland|40
+Mrs Saint Delafield|40
+Mrs Sheppards|40
+Ms Madi|40
+Mukta Mahee|5554
+Mukta Malar|5554
+Mukta Vaani|5554
+Mukta|5554
+Mulish|3fffc
+Murecho|15555
+MuseoModerno|3ffff
+My Soul|40
+Mynerve|40
+Mystery Quest|40
+NTR|40
+Nabla|40
+Namdhinggo|5540
+Nanum Brush Script|40
+Nanum Gothic Coding|1040
+Nanum Gothic|5040
+Nanum Myeongjo|5040
+Nanum Pen Script|40
+Narnoor|5540
+Nata Sans|15555
+National Park|5554
+Neonderthaw|40
+Nerko One|40
+Neucha|40
+Neuton|50d4
+New Amsterdam|40
+New Rocker|40
+New Tegomin|40
+News Cycle|1040
+Newsreader|fffc
+Niconne|40
+Niramit|3ffc
+Nixie One|40
+Nobile|33c0
+Nokora|15555
+Norican|40
+Nosifer|40
+Notable|40
+Nothing You Could Do|40
+Noticia Text|30c0
+Noto Color Emoji|40
+Noto Emoji|1550
+Noto Kufi Arabic|15555
+Noto Music|40
+Noto Naskh Arabic|1540
+Noto Nastaliq Urdu|1540
+Noto Rashi Hebrew|15555
+Noto Sans Adlam Unjoined|1540
+Noto Sans Adlam|1540
+Noto Sans Anatolian Hieroglyphs|40
+Noto Sans Arabic|15555
+Noto Sans Armenian|15555
+Noto Sans Avestan|40
+Noto Sans Balinese|1540
+Noto Sans Bamum|1540
+Noto Sans Bassa Vah|1540
+Noto Sans Batak|40
+Noto Sans Bengali|15555
+Noto Sans Bhaiksuki|40
+Noto Sans Brahmi|40
+Noto Sans Buginese|40
+Noto Sans Buhid|40
+Noto Sans Canadian Aboriginal|15555
+Noto Sans Carian|40
+Noto Sans Caucasian Albanian|40
+Noto Sans Chakma|40
+Noto Sans Cham|15555
+Noto Sans Cherokee|15555
+Noto Sans Chorasmian|40
+Noto Sans Coptic|40
+Noto Sans Cuneiform|40
+Noto Sans Cypriot|40
+Noto Sans Cypro Minoan|40
+Noto Sans Deseret|40
+Noto Sans Devanagari|15555
+Noto Sans Display|3ffff
+Noto Sans Duployan|1040
+Noto Sans Egyptian Hieroglyphs|40
+Noto Sans Elbasan|40
+Noto Sans Elymaic|40
+Noto Sans Ethiopic|15555
+Noto Sans Georgian|15555
+Noto Sans Glagolitic|40
+Noto Sans Gothic|40
+Noto Sans Grantha|40
+Noto Sans Gujarati|15555
+Noto Sans Gunjala Gondi|1540
+Noto Sans Gurmukhi|15555
+Noto Sans HK|15555
+Noto Sans Hanifi Rohingya|1540
+Noto Sans Hanunoo|40
+Noto Sans Hatran|40
+Noto Sans Hebrew|15555
+Noto Sans Imperial Aramaic|40
+Noto Sans Indic Siyaq Numbers|40
+Noto Sans Inscriptional Pahlavi|40
+Noto Sans Inscriptional Parthian|40
+Noto Sans JP|15555
+Noto Sans Javanese|1540
+Noto Sans KR|15555
+Noto Sans Kaithi|40
+Noto Sans Kannada|15555
+Noto Sans Kawi|1540
+Noto Sans Kayah Li|1540
+Noto Sans Kharoshthi|40
+Noto Sans Khmer|15555
+Noto Sans Khojki|40
+Noto Sans Khudawadi|40
+Noto Sans Lao Looped|15555
+Noto Sans Lao|15555
+Noto Sans Lepcha|40
+Noto Sans Limbu|40
+Noto Sans Linear A|40
+Noto Sans Linear B|40
+Noto Sans Lisu|1540
+Noto Sans Lycian|40
+Noto Sans Lydian|40
+Noto Sans Mahajani|40
+Noto Sans Malayalam|15555
+Noto Sans Mandaic|40
+Noto Sans Manichaean|40
+Noto Sans Marchen|40
+Noto Sans Masaram Gondi|40
+Noto Sans Math|40
+Noto Sans Mayan Numerals|40
+Noto Sans Medefaidrin|1540
+Noto Sans Meetei Mayek|15555
+Noto Sans Mende Kikakui|40
+Noto Sans Meroitic|40
+Noto Sans Miao|40
+Noto Sans Modi|40
+Noto Sans Mongolian|40
+Noto Sans Mono|15555
+Noto Sans Mro|40
+Noto Sans Multani|40
+Noto Sans Myanmar|15555
+Noto Sans NKo Unjoined|1540
+Noto Sans NKo|40
+Noto Sans Nabataean|40
+Noto Sans Nag Mundari|1540
+Noto Sans Nandinagari|40
+Noto Sans New Tai Lue|1540
+Noto Sans Newa|40
+Noto Sans Nushu|40
+Noto Sans Ogham|40
+Noto Sans Ol Chiki|1540
+Noto Sans Old Hungarian|40
+Noto Sans Old Italic|40
+Noto Sans Old North Arabian|40
+Noto Sans Old Permic|40
+Noto Sans Old Persian|40
+Noto Sans Old Sogdian|40
+Noto Sans Old South Arabian|40
+Noto Sans Old Turkic|40
+Noto Sans Oriya|15555
+Noto Sans Osage|40
+Noto Sans Osmanya|40
+Noto Sans Pahawh Hmong|40
+Noto Sans Palmyrene|40
+Noto Sans Pau Cin Hau|40
+Noto Sans PhagsPa|40
+Noto Sans Phoenician|40
+Noto Sans Psalter Pahlavi|40
+Noto Sans Rejang|40
+Noto Sans Runic|40
+Noto Sans SC|15555
+Noto Sans Samaritan|40
+Noto Sans Saurashtra|40
+Noto Sans Sharada|40
+Noto Sans Shavian|40
+Noto Sans Siddham|40
+Noto Sans SignWriting|40
+Noto Sans Sinhala|15555
+Noto Sans Sogdian|40
+Noto Sans Sora Sompeng|1540
+Noto Sans Soyombo|40
+Noto Sans Sundanese|1540
+Noto Sans Sunuwar|40
+Noto Sans Syloti Nagri|40
+Noto Sans Symbols 2|40
+Noto Sans Symbols|15555
+Noto Sans Syriac Eastern|15555
+Noto Sans Syriac Western|15555
+Noto Sans Syriac|15555
+Noto Sans TC|15555
+Noto Sans Tagalog|40
+Noto Sans Tagbanwa|40
+Noto Sans Tai Le|40
+Noto Sans Tai Tham|1540
+Noto Sans Tai Viet|40
+Noto Sans Takri|40
+Noto Sans Tamil Supplement|40
+Noto Sans Tamil|15555
+Noto Sans Tangsa|1540
+Noto Sans Telugu|15555
+Noto Sans Thaana|15555
+Noto Sans Thai Looped|15555
+Noto Sans Thai|15555
+Noto Sans Tifinagh|40
+Noto Sans Tirhuta|40
+Noto Sans Ugaritic|40
+Noto Sans Vai|40
+Noto Sans Vithkuqi|1540
+Noto Sans Wancho|40
+Noto Sans Warang Citi|40
+Noto Sans Yi|40
+Noto Sans Zanabazar Square|40
+Noto Sans|3ffff
+Noto Serif Ahom|40
+Noto Serif Armenian|15555
+Noto Serif Balinese|40
+Noto Serif Bengali|15555
+Noto Serif Devanagari|15555
+Noto Serif Display|3ffff
+Noto Serif Dives Akuru|40
+Noto Serif Dogra|40
+Noto Serif Ethiopic|15555
+Noto Serif Georgian|15555
+Noto Serif Grantha|40
+Noto Serif Gujarati|15555
+Noto Serif Gurmukhi|15555
+Noto Serif HK|15554
+Noto Serif Hebrew|15555
+Noto Serif Hentaigana|15554
+Noto Serif JP|15554
+Noto Serif KR|15554
+Noto Serif Kannada|15555
+Noto Serif Khitan Small Script|40
+Noto Serif Khmer|15555
+Noto Serif Khojki|1540
+Noto Serif Lao|15555
+Noto Serif Makasar|40
+Noto Serif Malayalam|15555
+Noto Serif Myanmar|15555
+Noto Serif NP Hmong|1540
+Noto Serif Old Uyghur|40
+Noto Serif Oriya|1540
+Noto Serif Ottoman Siyaq|40
+Noto Serif SC|15554
+Noto Serif Sinhala|15555
+Noto Serif TC|15554
+Noto Serif Tamil|3ffff
+Noto Serif Tangut|40
+Noto Serif Telugu|15555
+Noto Serif Thai|15555
+Noto Serif Tibetan|15555
+Noto Serif Todhri|40
+Noto Serif Toto|1540
+Noto Serif Vithkuqi|1540
+Noto Serif Yezidi|1540
+Noto Serif|3ffff
+Noto Traditional Nushu|1550
+Noto Znamenny Musical Notation|40
+Nova Cut|40
+Nova Flat|40
+Nova Mono|40
+Nova Oval|40
+Nova Round|40
+Nova Script|40
+Nova Slim|40
+Nova Square|40
+Numans|40
+Nunito Sans|3fffc
+Nunito|3fffc
+Nuosu SIL|40
+Odibee Sans|40
+Odor Mean Chey|40
+Offside|40
+Oi|40
+Ojuju|5554
+Old Standard TT|10c0
+Oldenburg|40
+Oleo Script Swash Caps|1040
+Oleo Script|1040
+Ole|40
+Onest|15555
+Oooh Baby|40
+Open Sans|fff0
+Oranienbaum|40
+Orbitron|15540
+Orbit|40
+Oregano|c0
+Orelega One|40
+Orienta|40
+Original Surfer|40
+Oswald|1554
+Outfit|15555
+Over the Rainbow|40
+Overlock SC|40
+Overlock|330c0
+Overpass Mono|1550
+Overpass|3ffff
+Ovo|40
+Oxanium|5554
+Oxygen Mono|40
+Oxygen|1050
+PT Mono|40
+PT Sans Caption|1040
+PT Sans Narrow|1040
+PT Sans|30c0
+PT Serif Caption|c0
+PT Serif|30c0
+Pacifico|40
+Padauk|1040
+Padyakke Expanded One|40
+Palanquin Dark|1540
+Palanquin|1555
+Palette Mosaic|40
+Pangolin|40
+Paprika|40
+Parastoo|1540
+Parisienne|40
+Parkinsans|5550
+Passero One|40
+Passion One|11040
+Passions Conflict|40
+Pathway Extreme|3ffff
+Pathway Gothic One|40
+Patrick Hand SC|40
+Patrick Hand|40
+Pattaya|40
+Patua One|40
+Pavanam|40
+Paytone One|40
+Peddana|40
+Peralta|40
+Permanent Marker|40
+Petemoss|40
+Petit Formal Script|40
+Petrona|3ffff
+Phetsarath|1040
+Philosopher|30c0
+Phudu|15550
+Piazzolla|3ffff
+Piedra|40
+Pinyon Script|40
+Pirata One|40
+Pixelify Sans|1540
+Plaster|40
+Platypi|fff0
+Playball|40
+Playfair Display SC|330c0
+Playfair Display|3ffc0
+Playfair|3fff0
+Playpen Sans Arabic|5555
+Playpen Sans Deva|5555
+Playpen Sans Hebrew|5555
+Playpen Sans Thai|5555
+Playpen Sans|5555
+Playwrite AR Guides|40
+Playwrite AR|55
+Playwrite AT Guides|c0
+Playwrite AT|ff
+Playwrite AU NSW Guides|40
+Playwrite AU NSW|55
+Playwrite AU QLD Guides|40
+Playwrite AU QLD|55
+Playwrite AU SA Guides|40
+Playwrite AU SA|55
+Playwrite AU TAS Guides|40
+Playwrite AU TAS|55
+Playwrite AU VIC Guides|40
+Playwrite AU VIC|55
+Playwrite BE VLG Guides|40
+Playwrite BE VLG|55
+Playwrite BE WAL Guides|40
+Playwrite BE WAL|55
+Playwrite BR Guides|40
+Playwrite BR|55
+Playwrite CA Guides|40
+Playwrite CA|55
+Playwrite CL Guides|40
+Playwrite CL|55
+Playwrite CO Guides|40
+Playwrite CO|55
+Playwrite CU Guides|40
+Playwrite CU|55
+Playwrite CZ Guides|40
+Playwrite CZ|55
+Playwrite DE Grund Guides|40
+Playwrite DE Grund|55
+Playwrite DE LA Guides|40
+Playwrite DE LA|55
+Playwrite DE SAS Guides|40
+Playwrite DE SAS|55
+Playwrite DE VA Guides|40
+Playwrite DE VA|55
+Playwrite DK Loopet Guides|40
+Playwrite DK Loopet|55
+Playwrite DK Uloopet Guides|40
+Playwrite DK Uloopet|55
+Playwrite ES Deco Guides|40
+Playwrite ES Deco|55
+Playwrite ES Guides|40
+Playwrite ES|55
+Playwrite FR Moderne Guides|40
+Playwrite FR Moderne|55
+Playwrite FR Trad Guides|40
+Playwrite FR Trad|55
+Playwrite GB J Guides|c0
+Playwrite GB J|ff
+Playwrite GB S Guides|c0
+Playwrite GB S|ff
+Playwrite HR Guides|40
+Playwrite HR Lijeva Guides|40
+Playwrite HR Lijeva|55
+Playwrite HR|55
+Playwrite HU Guides|40
+Playwrite HU|55
+Playwrite ID Guides|40
+Playwrite ID|55
+Playwrite IE Guides|40
+Playwrite IE|55
+Playwrite IN Guides|40
+Playwrite IN|55
+Playwrite IS Guides|40
+Playwrite IS|55
+Playwrite IT Moderna Guides|40
+Playwrite IT Moderna|55
+Playwrite IT Trad Guides|40
+Playwrite IT Trad|55
+Playwrite MX Guides|40
+Playwrite MX|55
+Playwrite NG Modern Guides|40
+Playwrite NG Modern|55
+Playwrite NL Guides|40
+Playwrite NL|55
+Playwrite NO Guides|40
+Playwrite NO|55
+Playwrite NZ Guides|40
+Playwrite NZ|55
+Playwrite PE Guides|40
+Playwrite PE|55
+Playwrite PL Guides|40
+Playwrite PL|55
+Playwrite PT Guides|40
+Playwrite PT|55
+Playwrite RO Guides|40
+Playwrite RO|55
+Playwrite SK Guides|40
+Playwrite SK|55
+Playwrite TZ Guides|40
+Playwrite TZ|55
+Playwrite US Modern Guides|40
+Playwrite US Modern|55
+Playwrite US Trad Guides|40
+Playwrite US Trad|55
+Playwrite VN Guides|40
+Playwrite VN|55
+Playwrite ZA Guides|40
+Playwrite ZA|55
+Play|1040
+Plus Jakarta Sans|fffc
+Pochaevsk|40
+Podkova|5540
+Poetsen One|40
+Poiret One|40
+Poller One|40
+Poltawski Nowy|3fc0
+Poly|c0
+Pompiere|40
+Ponnala|40
+Ponomar|40
+Pontano Sans|1550
+Poor Story|40
+Poppins|3ffff
+Port Lligat Sans|40
+Port Lligat Slab|40
+Potta One|40
+Pragati Narrow|1040
+Praise|40
+Prata|40
+Preahvihear|40
+Press Start 2P|40
+Pridi|1554
+Princess Sofia|40
+Prociono|40
+Prompt|3ffff
+Prosto One|40
+Protest Guerrilla|40
+Protest Revolution|40
+Protest Riot|40
+Protest Strike|40
+Proza Libre|ffc0
+Public Sans|3ffff
+Puppies Play|40
+Puritan|30c0
+Purple Purse|40
+Qahiri|40
+Quando|40
+Quantico|30c0
+Quattrocento Sans|30c0
+Quattrocento|1040
+Questrial|40
+Quicksand|1550
+Quintessential|40
+Qwigley|40
+Qwitcher Grypen|1040
+REM|3ffff
+Racing Sans One|40
+Radio Canada Big|3fc0
+Radio Canada|3ff0
+Radley|c0
+Rajdhani|1550
+Rakkas|40
+Raleway Dots|40
+Raleway|3ffff
+Ramabhadra|40
+Ramaraja|40
+Rambla|30c0
+Rammetto One|40
+Rampart One|40
+Ranchers|40
+Rancho|40
+Ranga|1040
+Rasa|3ff0
+Rationale|40
+Ravi Prakash|40
+Readex Pro|1554
+Recursive|15550
+Red Hat Display|3fff0
+Red Hat Mono|3ff0
+Red Hat Text|3ff0
+Red Rose|1550
+Redacted Script|1050
+Redacted|40
+Reddit Mono|15554
+Reddit Sans Condensed|15554
+Reddit Sans|3fffc
+Redressed|40
+Reem Kufi Fun|1540
+Reem Kufi Ink|40
+Reem Kufi|1540
+Reenie Beanie|40
+Reggae One|40
+Rethink Sans|ffc0
+Revalia|40
+Rhodium Libre|40
+Ribeye Marrow|40
+Ribeye|40
+Righteous|40
+Risque|40
+Road Rage|40
+Roboto Condensed|3ffff
+Roboto Flex|40
+Roboto Mono|3fff
+Roboto Serif|3ffff
+Roboto Slab|15555
+Roboto|3ffff
+Rochester|40
+Rock 3D|40
+Rock Salt|40
+RocknRoll One|40
+Rokkitt|3ffff
+Romanesco|40
+Ropa Sans|c0
+Rosario|3ff0
+Rosarivo|c0
+Rouge Script|40
+Rowdies|1050
+Rozha One|40
+Rubik 80s Fade|40
+Rubik Beastly|40
+Rubik Broken Fax|40
+Rubik Bubbles|40
+Rubik Burned|40
+Rubik Dirt|40
+Rubik Distressed|40
+Rubik Doodle Shadow|40
+Rubik Doodle Triangles|40
+Rubik Gemstones|40
+Rubik Glitch Pop|40
+Rubik Glitch|40
+Rubik Iso|40
+Rubik Lines|40
+Rubik Maps|40
+Rubik Marker Hatch|40
+Rubik Maze|40
+Rubik Microbe|40
+Rubik Mono One|40
+Rubik Moonrocks|40
+Rubik Pixels|40
+Rubik Puddles|40
+Rubik Scribble|40
+Rubik Spray Paint|40
+Rubik Storm|40
+Rubik Vinyl|40
+Rubik Wet Paint|40
+Rubik|3fff0
+Ruda|15540
+Rufina|1040
+Ruge Boogie|40
+Ruluko|40
+Rum Raisin|40
+Ruslan Display|40
+Russo One|40
+Ruthie|40
+Ruwudu|1540
+Rye|40
+STIX Two Text|3fc0
+SUSE Mono|ffff
+SUSE|3ffff
+Sacramento|40
+Sahitya|1040
+Sail|40
+Saira Condensed|15555
+Saira Extra Condensed|15555
+Saira Semi Condensed|15555
+Saira Stencil One|40
+Saira|3ffff
+Salsa|40
+Sanchez|c0
+Sancreek|40
+Sankofa Display|40
+Sansation|30f0
+Sansita Swashed|15550
+Sansita|3f0c0
+Sarabun|ffff
+Sarala|1040
+Sarina|40
+Sarpanch|15540
+Sassy Frass|40
+Satisfy|40
+Savate|3fffc
+Sawarabi Gothic|40
+Sawarabi Mincho|40
+Scada|30c0
+Scheherazade New|1540
+Schibsted Grotesk|3ffc0
+Schoolbell|40
+Science Gothic|15555
+Scope One|40
+Seaweed Script|40
+Secular One|40
+Sedan SC|40
+Sedan|c0
+Sedgwick Ave Display|40
+Sedgwick Ave|40
+Send Flowers|40
+Sen|5540
+Sevillana|40
+Seymour One|40
+Shadows Into Light Two|40
+Shadows Into Light|40
+Shafarik|40
+Shalimar|40
+Shantell Sans|fff0
+Shanti|40
+Share Tech Mono|40
+Share Tech|40
+Share|30c0
+Shippori Antique B1|40
+Shippori Antique|40
+Shippori Mincho B1|5540
+Shippori Mincho|5540
+Shizuru|40
+Shojumaru|40
+Short Stack|40
+Shrikhand|40
+Siemreap|40
+Sigmar One|40
+Sigmar|40
+Signika Negative|1550
+Signika|1550
+Silkscreen|1040
+Simonetta|300c0
+Single Day|40
+Sintony|1040
+Sirin Stencil|40
+Sirivennela|40
+Six Caps|40
+Sixtyfour Convergence|40
+Sixtyfour|40
+Skranji|1040
+Slabo 13px|40
+Slabo 27px|40
+Slackey|40
+Slackside One|40
+Smokum|40
+Smooch Sans|15555
+Smooch|40
+Smythe|40
+Sniglet|4040
+Snippet|40
+Snowburst One|40
+Sofadi One|40
+Sofia Sans Condensed|3ffff
+Sofia Sans Extra Condensed|3ffff
+Sofia Sans Semi Condensed|3ffff
+Sofia Sans|3ffff
+Sofia|40
+Solitreo|40
+Solway|5150
+Sometype Mono|3fc0
+Song Myung|40
+Sono|5554
+Sonsie One|40
+Sora|5555
+Sorts Mill Goudy|c0
+Sour Gummy|3ffff
+Source Code Pro|3fffc
+Source Sans 3|3fffc
+Source Serif 4|3fffc
+Space Grotesk|1550
+Space Mono|30c0
+Special Elite|40
+Special Gothic Condensed One|40
+Special Gothic Expanded One|40
+Special Gothic|1540
+Spectral SC|fffc
+Spectral|fffc
+Spicy Rice|40
+Spinnaker|40
+Spirax|40
+Splash|40
+Spline Sans Mono|3ff0
+Spline Sans|1550
+Squada One|40
+Square Peg|40
+Sree Krushnadevaraya|40
+Sriracha|40
+Srisakdi|1040
+Staatliches|40
+Stack Sans Headline|1554
+Stack Sans Notch|1554
+Stack Sans Text|1554
+Stalemate|40
+Stalinist One|40
+Stardos Stencil|1040
+Stick No Bills|5554
+Stick|40
+Stint Ultra Condensed|40
+Stint Ultra Expanded|40
+Stoke|50
+Story Script|40
+Strait|40
+Style Script|40
+Stylish|40
+Sue Ellen Francisco|40
+Suez One|40
+Sulphur Point|1050
+Sumana|1040
+Sunflower|1110
+Sunshiney|40
+Supermercado One|40
+Suranna|40
+Suravaram|40
+Sura|1040
+Suwannaphum|11051
+Swanky and Moo Moo|40
+Syncopate|1040
+Syne Mono|40
+Syne Tactile|40
+Syne|5540
+TASA Explorer|5540
+TASA Orbiter|5540
+Tac One|40
+Tagesschrift|40
+Tai Heritage Pro|1040
+Tajawal|15154
+Tangerine|1040
+Tapestry|40
+Taprom|40
+Tauri|40
+Taviraj|3ffff
+Teachers|ffc0
+Teko|1550
+Tektur|15540
+Telex|40
+Tenali Ramakrishna|40
+Tenor Sans|40
+Text Me One|40
+Texturina|3ffff
+Thasadith|30c0
+The Girl Next Door|40
+The Nautigal|1040
+Tienne|11040
+TikTok Sans|15550
+Tillana|5540
+Tilt Neon|40
+Tilt Prism|40
+Tilt Warp|40
+Timmana|40
+Tinos|30c0
+Tiny5|40
+Tiro Bangla|c0
+Tiro Devanagari Hindi|c0
+Tiro Devanagari Marathi|c0
+Tiro Devanagari Sanskrit|c0
+Tiro Gurmukhi|c0
+Tiro Kannada|c0
+Tiro Tamil|c0
+Tiro Telugu|c0
+Tirra|15540
+Titan One|40
+Titillium Web|13cfc
+Tomorrow|3ffff
+Tourney|3ffff
+Trade Winds|40
+Train One|40
+Triodion|40
+Trirong|3ffff
+Trispace|5555
+Trocchi|40
+Trochut|10c0
+Truculenta|15555
+Trykker|40
+Tsukimi Rounded|1550
+Tuffy|30c0
+Tulpen One|40
+Turret Road|5154
+Twinkle Star|40
+Ubuntu Condensed|40
+Ubuntu Mono|30c0
+Ubuntu Sans Mono|3fc0
+Ubuntu Sans|ffff
+Ubuntu|33f0
+Uchen|40
+Ultra|40
+Unbounded|15554
+Uncial Antiqua|40
+Underdog|40
+Unica One|40
+UnifrakturCook|1000
+UnifrakturMaguntia|40
+Unkempt|1040
+Unlock|40
+Unna|30c0
+UoqMunThenKhung|40
+Updock|40
+Urbanist|3ffff
+VT323|40
+Vampiro One|40
+Varela Round|40
+Varela|40
+Varta|1550
+Vast Shadow|40
+Vazirmatn|15555
+Vend Sans|3ff0
+Vesper Libre|11140
+Viaoda Libre|40
+Vibes|40
+Vibur|40
+Victor Mono|3fff
+Vidaloka|40
+Viga|40
+Vina Sans|40
+Voces|40
+Volkhov|30c0
+Vollkorn SC|11440
+Vollkorn|3ffc0
+Voltaire|40
+Vujahday Script|40
+WDXL Lubrifont JP N|40
+WDXL Lubrifont SC|40
+WDXL Lubrifont TC|40
+Waiting for the Sunrise|40
+Wallpoet|40
+Walter Turncoat|40
+Warnes|40
+Water Brush|40
+Waterfall|40
+Wavefont|15555
+Wellfleet|40
+Wendy One|40
+Whisper|40
+WindSong|140
+Winky Rough|3fff0
+Winky Sans|3fff0
+Wire One|40
+Wittgenstein|3ffc0
+Wix Madefor Display|5540
+Wix Madefor Text|ffc0
+Work Sans|3ffff
+Workbench|40
+Xanh Mono|c0
+Yaldevi|1554
+Yanone Kaffeesatz|1554
+Yantramanav|11151
+Yarndings 12 Charted|40
+Yarndings 12|40
+Yarndings 20 Charted|40
+Yarndings 20|40
+Yatra One|40
+Yellowtail|40
+Yeon Sung|40
+Yeseva One|40
+Yesteryear|40
+Yomogi|40
+Young Serif|40
+Yrsa|3ff0
+Ysabeau Infant|3ffff
+Ysabeau Office|3ffff
+Ysabeau SC|15555
+Ysabeau|3ffff
+Yuji Boku|40
+Yuji Hentaigana Akari|40
+Yuji Hentaigana Akebono|40
+Yuji Mai|40
+Yuji Syuku|40
+Yusei Magic|40
+ZCOOL KuaiLe|40
+ZCOOL QingKe HuangYou|40
+ZCOOL XiaoWei|40
+Zain|150f4
+Zalando Sans Expanded|3fffc
+Zalando Sans SemiExpanded|3fffc
+Zalando Sans|3fffc
+Zen Antique Soft|40
+Zen Antique|40
+Zen Dots|40
+Zen Kaku Gothic Antique|11150
+Zen Kaku Gothic New|11150
+Zen Kurenaido|40
+Zen Loop|c0
+Zen Maru Gothic|11150
+Zen Old Mincho|11540
+Zen Tokyo Zoo|40
+Zeyada|40
+Zhi Mang Xing|40
+Zilla Slab Highlight|1040
+Zilla Slab|3ff0

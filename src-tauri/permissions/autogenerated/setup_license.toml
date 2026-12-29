@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-setup-license"
+description = "Enables the setup_license command without any pre-configured scope."
+commands.allow = ["setup_license"]
+
+[[permission]]
+identifier = "deny-setup-license"
+description = "Denies the setup_license command without any pre-configured scope."
+commands.deny = ["setup_license"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-analyze-fig-libraries"
+description = "Enables the analyze_fig_libraries command without any pre-configured scope."
+commands.allow = ["analyze_fig_libraries"]
+
+[[permission]]
+identifier = "deny-analyze-fig-libraries"
+description = "Denies the analyze_fig_libraries command without any pre-configured scope."
+commands.deny = ["analyze_fig_libraries"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-setup-ready"
+description = "Enables the setup_ready command without any pre-configured scope."
+commands.allow = ["setup_ready"]
+
+[[permission]]
+identifier = "deny-setup-ready"
+description = "Denies the setup_ready command without any pre-configured scope."
+commands.deny = ["setup_ready"]

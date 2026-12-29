@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-convert-design"
+description = "Enables the convert_design command without any pre-configured scope."
+commands.allow = ["convert_design"]
+
+[[permission]]
+identifier = "deny-convert-design"
+description = "Denies the convert_design command without any pre-configured scope."
+commands.deny = ["convert_design"]

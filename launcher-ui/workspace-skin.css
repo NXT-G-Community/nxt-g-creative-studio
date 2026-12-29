@@ -1,0 +1,69 @@
+/* What the page of Penpot needs from us in a workspace window. Our own screens (studio/) stand in a shadow root with a stylesheet of
+   their own; this one gives the fonts, the colours that the engine draws with on the canvas, and a calm look to the few
+   things of the engine that can still be seen: a question we do not know, and the bar for points of a path.
+   Everything but the fonts is bound to the classes that shell.js puts on <html>, so a Penpot that is not ours to
+   dress, and its pages for other ways to sign in, stay exactly as they are. Class names are those of Penpot 2.20.
+   The names in capitals are the fonts, filled in by windows.rs. */
+
+/* A shadow root cannot bring fonts of its own. */
+@font-face { font-family: 'NX Sans'; font-weight: 100 900; font-display: swap; src: url(__SANS__) format('woff2'); }
+@font-face { font-family: 'NX Sans'; font-weight: 100 900; font-display: swap; src: url(__SANS_EXT__) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Studio Mono'; font-weight: 400; font-display: swap; src: url(__MONO__) format('woff2'); }
+@font-face { font-family: 'Studio Mono'; font-weight: 400; font-display: swap; src: url(__MONO_EXT__) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2113; }
+
+/* ---------- colours: selection, measures, names of frames, bars ---------- */
+
+html:is(.nx-ours, .nx-cover, .nx-show) body.light {
+  --nx-line: #E3E0D8; --nx-brand: #17171B; --nx-brand-hover: #37373F; --nx-on-brand: #FFFFFF; --nx-focus: #3A4DB5; --nx-danger: #A3453A; --nx-danger-hover: #8B382E;
+  --nx-float: 0 5px 12px #00000021, 0 1px 3px #0000001a, 0 0 1px #00000033; --nx-over: 0 10px 24px #0000002e, 0 2px 5px #00000026, 0 0 1px #00000040;
+  --color-background-primary: #FFFFFF; --color-background-default: #FFFFFF; --color-background-secondary: #F1EFEA; --color-background-tertiary: #F6F5F1; --color-background-quaternary: #E9E6DF;
+  --color-foreground-primary: #17171B; --color-foreground-secondary: #64625C; --color-foreground-disabled: #918E86; --color-icon-default: #64625C;
+  --color-accent-primary: #3143A3; --color-accent-primary-muted: #E7E9F5; --color-accent-secondary: #54468A; --color-accent-tertiary: #3A4DB5; --color-accent-tertiary-muted: #3a4db526; --color-accent-quaternary: #B07389;
+  --color-accent-select: #3a4db526; --color-accent-background-select: #3A4DB5; --color-accent-action: #73659E; --color-accent-action-hover: #5F5191;
+  --color-accent-success: #4F7F66; --color-accent-warning: #BD8E45; --color-accent-error: #A3453A; --color-accent-info: #4C7C95;
+  --color-background-error: #F6E8E4; --color-background-success: #E6EFE9; --color-background-warning: #F6EDDC; --color-background-info: #E7E9F5; --color-foreground-error: #A3453A;
+  --color-canvas: #EDECE8; --panel-border-color: #E9E6DF; --overlay-color: #17171b73;
+  color-scheme: light;
+}
+html:is(.nx-ours, .nx-cover, .nx-show) body.default {
+  --nx-line: #37373F; --nx-brand: #F5F2EB; --nx-brand-hover: #FFFFFF; --nx-on-brand: #17171B; --nx-focus: #8E9CEB; --nx-danger: #B4574B; --nx-danger-hover: #A24A3F;
+  --nx-float: 0 5px 12px #00000059, 0 0 0 1px #2e2e35; --nx-over: 0 10px 24px #00000080, 0 0 0 1px #37373f;
+  --color-background-primary: #1E1E23; --color-background-default: #1E1E23; --color-background-secondary: #17171B; --color-background-tertiary: #29292F; --color-background-quaternary: #37373F;
+  --color-foreground-primary: #F3F1EC; --color-foreground-secondary: #B1AFA8; --color-foreground-disabled: #84827C; --color-icon-default: #B1AFA8;
+  --color-accent-primary: #B2BCF3; --color-accent-primary-muted: #2C3257; --color-accent-secondary: #C5BBE6; --color-accent-tertiary: #8E9CEB; --color-accent-tertiary-muted: #8e9ceb33; --color-accent-quaternary: #C795A7;
+  --color-accent-select: #8e9ceb33; --color-accent-background-select: #6B7CDC; --color-accent-action: #A79CC6; --color-accent-action-hover: #C5BBE6;
+  --color-accent-success: #6FA287; --color-accent-warning: #CFA25C; --color-accent-error: #B4574B; --color-accent-info: #6E9DB6;
+  --color-background-error: #422925; --color-background-success: #24382E; --color-background-warning: #3D321E; --color-background-info: #2C3257; --color-foreground-error: #E7ACA3;
+  --color-canvas: #131316; --panel-border-color: #37373F; --overlay-color: #0b0b0d99;
+  color-scheme: dark;
+}
+html:is(.nx-ours, .nx-cover, .nx-show) body { background: var(--color-canvas); }
+html.nx-ours :is(.main_ui_workspace__workspace, .main_ui_workspace__workspace-content) { background-color: var(--color-canvas); }
+/* The words of the engine on the canvas and in its questions. Text layers are not touched: they have the fonts of the design. */
+html.nx-ours :is([data-testid="viewport"] text, [class*="main_ui_workspace_viewport_"], [id^="portal-container"] *) { font-family: 'NX Sans', 'Segoe UI', sans-serif; }
+
+/* ---------- questions of the engine that notices.js does not know ---------- */
+
+html:is(.nx-ours, .nx-show) [class*="__modal-overlay"] { background-color: var(--overlay-color); }
+html:is(.nx-ours, .nx-show) :is([class*="__modal-container"], [class*="__modal-dialog"]) { border: 0; border-radius: 16px; box-shadow: var(--nx-over); }
+html:is(.nx-ours, .nx-show) :is([class*="__modal-title"], [id^="portal-container"] .main_ui_ds_buttons_button__button) { text-transform: none; letter-spacing: 0; }
+html:is(.nx-ours, .nx-show) [class*="__modal-title"] { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+html:is(.nx-ours, .nx-show) :is([id^="portal-container"], .main_ui_workspace__workspace-content) .main_ui_ds_buttons_button__button { border-radius: 999px; padding-inline: 14px; }
+html:is(.nx-ours, .nx-show) :is([id^="portal-container"], .main_ui_workspace__workspace-content) .main_ui_ds_buttons_button__button-primary {
+  --button-bg-color: var(--nx-brand); --button-fg-color: var(--nx-on-brand); --button-hover-bg-color: var(--nx-brand-hover); --button-hover-fg-color: var(--nx-on-brand); --button-active-bg-color: var(--nx-brand-hover); --button-active-fg-color: var(--nx-on-brand);
+  --button-disabled-bg-color: var(--color-background-quaternary); --button-disabled-fg-color: var(--color-foreground-disabled); --button-border-color: transparent; box-shadow: none;
+}
+html:is(.nx-ours, .nx-show) :is([id^="portal-container"], .main_ui_workspace__workspace-content) .main_ui_ds_buttons_button__button-secondary { --button-bg-color: var(--color-background-primary); --button-fg-color: var(--color-foreground-primary); --button-hover-bg-color: var(--color-background-tertiary); --button-hover-fg-color: var(--color-foreground-primary); border: 1px solid var(--nx-line); }
+html:is(.nx-ours, .nx-show) :is([id^="portal-container"], .main_ui_workspace__workspace-content) .main_ui_ds_buttons_button__button-destructive { --button-bg-color: var(--nx-danger); --button-fg-color: #FFFFFF; --button-hover-bg-color: var(--nx-danger-hover); --button-hover-fg-color: #FFFFFF; --button-active-bg-color: var(--nx-danger-hover); --button-active-fg-color: #FFFFFF; box-shadow: none; }
+html:is(.nx-ours, .nx-show) :is([id^="portal-container"], .main_ui_workspace__workspace-content) .main_ui_ds_buttons_button__button:is(.main_ui_ds_buttons_button__button-primary, .main_ui_ds_buttons_button__button-secondary, .main_ui_ds_buttons_button__button-destructive):hover:not(:disabled) { --button-bg-color: var(--button-hover-bg-color); --button-fg-color: var(--button-hover-fg-color); }
+html:is(.nx-ours, .nx-show) :is([id^="portal-container"], .main_ui_workspace__workspace-content) .main_ui_ds_buttons_button__button:is(.main_ui_ds_buttons_button__button-primary, .main_ui_ds_buttons_button__button-destructive):disabled { --button-bg-color: var(--color-background-quaternary); --button-fg-color: var(--color-foreground-disabled); }
+
+/* ---------- the bar for points of a path, drawn by the engine ---------- */
+
+html.nx-ours :is(.main_ui_workspace_viewport_path_actions__sub-actions, .main_ui_workspace_viewport_top_bar__viewport-actions-container) { block-size: 40px; height: 40px; padding: 4px 8px; border: 0; border-radius: 14px; min-inline-size: 0; box-shadow: var(--nx-float); }
+html.nx-ours .main_ui_workspace_viewport_path_actions__sub-actions { inline-size: max-content; } html.nx-ours .main_ui_workspace_viewport_path_actions__snap-group { margin-inline-start: 4px; }
+html.nx-ours .main_ui_workspace_viewport_path_actions__handler-popover { border: 0; border-radius: 12px; box-shadow: var(--nx-float); }
+html.nx-ours .main_ui_workspace_viewport_path_actions__topbar-btn { border-radius: 8px; --button-hover-fg-color: var(--color-foreground-primary); }
+html.nx-ours .main_ui_workspace__workspace-content :is(.main_ui_ds_buttons_button__button, .main_ui_ds_buttons_icon_button__icon-button):focus-visible { outline: 2px solid var(--nx-focus); outline-offset: 1px; }
+html:is(.nx-ours, .nx-show) .main_ui_ds_tooltip_tooltip__tooltip-content { padding: 4px 8px; border: 0; border-radius: 5px; background-color: #17171B; color: #FFFFFF; box-shadow: var(--nx-float); }
+html:is(.nx-ours, .nx-show) .main_ui_ds_tooltip_tooltip__tooltip-arrow { background-color: #17171B; border-color: transparent; }

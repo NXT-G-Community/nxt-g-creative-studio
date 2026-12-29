@@ -1,0 +1,586 @@
+// What the tests need of the Kiwi schema: only the messages, fields and values that they use. Real .fig files bring
+// their own schema, and the importer reads that one.
+enum MessageType {
+  NODE_CHANGES = 1;
+}
+struct GUID {
+  uint sessionID;
+  uint localID;
+}
+enum NodePhase {
+  CREATED = 0;
+}
+struct ParentIndex {
+  GUID guid;
+  string position;
+}
+enum NodeType {
+  NONE = 0;
+  DOCUMENT = 1;
+  CANVAS = 2;
+  FRAME = 4;
+  BOOLEAN_OPERATION = 5;
+  VECTOR = 6;
+  STAR = 7;
+  LINE = 8;
+  ELLIPSE = 9;
+  RECTANGLE = 10;
+  REGULAR_POLYGON = 11;
+  ROUNDED_RECTANGLE = 12;
+  TEXT = 13;
+  SLICE = 14;
+  SYMBOL = 15;
+  INSTANCE = 16;
+  STICKY = 17;
+  SECTION = 25;
+  VARIABLE = 28;
+  VARIABLE_SET = 31;
+}
+enum StyleType {
+  NONE = 0;
+  FILL = 1;
+  TEXT = 3;
+  EFFECT = 4;
+  GRID = 6;
+}
+message AssetRef {
+  string key = 1;
+  string version = 2;
+}
+message StyleId {
+  GUID guid = 1;
+  AssetRef assetRef = 2;
+}
+enum PaintType {
+  SOLID = 0;
+  GRADIENT_LINEAR = 1;
+  GRADIENT_RADIAL = 2;
+  IMAGE = 5;
+  NOISE = 9;
+}
+struct Color {
+  float r;
+  float g;
+  float b;
+  float a;
+}
+enum BlendMode {
+  NORMAL = 1;
+  MULTIPLY = 3;
+  COLOR = 17;
+}
+struct ColorStop {
+  Color color;
+  float position;
+}
+struct Matrix {
+  float m00;
+  float m01;
+  float m02;
+  float m10;
+  float m11;
+  float m12;
+}
+message Image {
+  byte[] hash = 1;
+  string name = 2;
+}
+enum ImageScaleMode {
+  STRETCH = 0;
+  FIT = 1;
+  FILL = 2;
+}
+message VariableID {
+  GUID guid = 1;
+  AssetRef assetRef = 2;
+}
+enum LineType {
+  ORDERED_LIST = 1;
+}
+message TextLineData {
+  LineType lineType = 1;
+  int indentationLevel = 2;
+  bool isFirstLineOfList = 8;
+}
+struct Vector {
+  float x;
+  float y;
+}
+struct FontName {
+  string family;
+  string style;
+  string postscript;
+}
+enum FontStyle {
+  NORMAL = 0;
+  ITALIC = 1;
+}
+message FontMetaData {
+  FontName key = 1;
+  float fontLineHeight = 2;
+  FontStyle fontStyle = 4;
+  int fontWeight = 5;
+}
+message TextData {
+  string characters = 1;
+  uint[] characterStyleIDs = 2;
+  NodeChange[] styleOverrideTable = 3;
+  TextLineData[] lines = 12;
+  FontMetaData[] fontMetaData = 9;
+}
+message VariableAnyValue {
+  bool boolValue = 1;
+  string textValue = 2;
+  float floatValue = 3;
+  VariableID alias = 4;
+  Color colorValue = 5;
+}
+message VariableData {
+  VariableAnyValue value = 1;
+}
+message Paint {
+  PaintType type = 1;
+  Color color = 2;
+  float opacity = 3;
+  bool visible = 4;
+  BlendMode blendMode = 5;
+  ColorStop[] stops = 6;
+  Matrix transform = 7;
+  Image image = 8;
+  ImageScaleMode imageScaleMode = 10;
+  float rotation = 11;
+  VariableData colorVar = 21;
+  GUID id = 32;
+}
+message StateGroupPropertyValueOrder {
+  string property = 1;
+}
+enum ComponentPropType {
+  BOOL = 0;
+  TEXT = 1;
+  COLOR = 2;
+  INSTANCE_SWAP = 3;
+  IMAGE = 6;
+}
+message ComponentPropDef {
+  GUID id = 1;
+  string name = 2;
+  string sortPosition = 4;
+  ComponentPropType type = 6;
+  bool isDeleted = 7;
+  string description = 11;
+}
+enum ComponentPropNodeField {
+  VISIBLE = 0;
+  TEXT_DATA = 1;
+  OVERRIDDEN_SYMBOL_ID = 2;
+}
+message ComponentPropRef {
+  GUID defID = 2;
+  ComponentPropNodeField componentPropNodeField = 4;
+  bool isDeleted = 5;
+}
+message SymbolData {
+  GUID symbolID = 1;
+  NodeChange[] symbolOverrides = 2;
+  float uniformScaleFactor = 3;
+}
+message ComponentPropValue {
+  bool boolValue = 1;
+  TextData textValue = 2;
+  GUID guidValue = 3;
+  float floatValue = 4;
+}
+message ComponentPropAssignment {
+  GUID defID = 1;
+  ComponentPropValue value = 2;
+}
+message GUIDPath {
+  GUID[] guids = 1;
+}
+enum TextAlignHorizontal {
+  CENTER = 1;
+  RIGHT = 2;
+}
+enum TextAlignVertical {
+  CENTER = 1;
+}
+enum TextCase {
+  UPPER = 1;
+}
+enum SemanticWeight {
+  NORMAL = 0;
+  BOLD = 1;
+}
+enum TextDecoration {
+  NONE = 0;
+  UNDERLINE = 1;
+  STRIKETHROUGH = 2;
+}
+enum NumberUnits {
+  RAW = 0;
+  PIXELS = 1;
+  PERCENT = 2;
+}
+struct Number {
+  float value;
+  NumberUnits units;
+}
+enum TextTruncation {
+  ENDING = 1;
+}
+enum MaskType {
+  ALPHA = 0;
+}
+enum StrokeAlign {
+  CENTER = 0;
+  INSIDE = 1;
+  OUTSIDE = 2;
+}
+enum StrokeCap {
+  NONE = 0;
+  ARROW_LINES = 3;
+}
+enum EffectType {
+  INNER_SHADOW = 0;
+  DROP_SHADOW = 1;
+  FOREGROUND_BLUR = 2;
+  BACKGROUND_BLUR = 3;
+  NOISE = 7;
+}
+message Effect {
+  EffectType type = 1;
+  Vector offset = 3;
+  float radius = 4;
+  bool visible = 5;
+  BlendMode blendMode = 6;
+  float spread = 7;
+  VariableData colorVar = 10;
+  uint count = 14;
+  Color color = 2;
+  float opacity = 27;
+}
+enum WindingRule {
+  NONZERO = 0;
+}
+message Path {
+  WindingRule windingRule = 1;
+  uint commandsBlob = 2;
+  uint styleID = 3;
+}
+enum ConstraintType {
+  CENTER = 1;
+  MAX = 2;
+  STRETCH = 3;
+}
+enum StackMode {
+  NONE = 0;
+  HORIZONTAL = 1;
+  VERTICAL = 2;
+  GRID = 3;
+}
+enum StackSize {
+  FIXED = 0;
+  RESIZE_TO_FIT_WITH_IMPLICIT_SIZE = 2;
+}
+enum StackJustify {
+  CENTER = 1;
+  MAX = 2;
+  SPACE_BETWEEN = 4;
+}
+enum StackAlign {
+  CENTER = 1;
+  MAX = 2;
+}
+enum StackCounterAlign {
+  CENTER = 1;
+  MAX = 2;
+  STRETCH = 3;
+}
+enum StackPositioning {
+  ABSOLUTE = 1;
+}
+enum StackWrap {
+  WRAP = 1;
+}
+message OptionalVector {
+  Vector value = 1;
+}
+message GUIDPositionMapEntry {
+  GUID id = 1;
+  string position = 2;
+}
+message GUIDPositionMap {
+  GUIDPositionMapEntry[] entries = 1;
+}
+enum GridTrackSizingType {
+  FLEX = 0;
+  FIXED = 1;
+}
+message GridTrackSizingFunction {
+  GridTrackSizingType type = 1;
+  float value = 2;
+}
+message GridTrackSize {
+  GridTrackSizingFunction minSizing = 1;
+  GridTrackSizingFunction maxSizing = 2;
+}
+message GUIDGridTrackSizeMapEntry {
+  GUID id = 1;
+  GridTrackSize trackSize = 2;
+}
+message GUIDGridTrackSizeMap {
+  GUIDGridTrackSizeMapEntry[] entries = 1;
+}
+enum GridChildAlign {
+  CENTER = 2;
+  MAX = 3;
+}
+enum ConnectionType {
+  NONE = 0;
+  INTERNAL_NODE = 1;
+}
+enum InteractionType {
+  ON_CLICK = 0;
+  ON_HOVER = 4;
+  NONE = 8;
+}
+message PrototypeEvent {
+  InteractionType interactionType = 1;
+}
+enum NavigationType {
+  NAVIGATE = 0;
+}
+message PrototypeAction {
+  GUID transitionNodeID = 1;
+  ConnectionType connectionType = 7;
+  NavigationType navigationType = 10;
+}
+message PrototypeInteraction {
+  GUID id = 1;
+  PrototypeEvent event = 2;
+  PrototypeAction[] actions = 3;
+  bool isDeleted = 4;
+}
+enum ImageType {
+  PNG = 0;
+  SVG = 2;
+}
+message ExportSettings {
+  string suffix = 1;
+  ImageType imageType = 2;
+}
+enum TextAutoResize {
+  NONE = 0;
+  WIDTH_AND_HEIGHT = 1;
+  HEIGHT = 2;
+}
+enum BooleanOperation {
+  SUBTRACT = 2;
+}
+message ArcData {
+  float startingAngle = 1;
+  float endingAngle = 2;
+  float innerRadius = 3;
+}
+message VectorData {
+  uint vectorNetworkBlob = 1;
+  Vector normalizedSize = 2;
+  NodeChange[] styleOverrideTable = 3;
+}
+enum ScrollDirection {
+  NONE = 0;
+  HORIZONTAL = 1;
+  VERTICAL = 2;
+}
+enum VariableField {
+  CORNER_RADIUS = 1;
+  VISIBLE = 10;
+  TEXT_DATA = 11;
+  HEIGHT = 13;
+  FONT_FAMILY = 28;
+  FONT_SIZE = 32;
+  OVERRIDDEN_SYMBOL_ID = 37;
+}
+message VariableDataMapEntry {
+  VariableData variableData = 2;
+  VariableField variableField = 3;
+}
+message VariableDataMap {
+  VariableDataMapEntry[] entries = 1;
+}
+message VariableSetID {
+  GUID guid = 1;
+  AssetRef assetRef = 2;
+}
+message VariableModeBySetMapEntry {
+  VariableSetID variableSetID = 1;
+  GUID variableModeID = 2;
+}
+message VariableModeBySetMap {
+  VariableModeBySetMapEntry[] entries = 1;
+}
+message VariableSetMode {
+  GUID id = 1;
+  string name = 2;
+  string sortPosition = 3;
+}
+enum VariableResolvedDataType {
+  BOOLEAN = 0;
+  FLOAT = 1;
+  STRING = 2;
+  COLOR = 4;
+  TEXT_DATA = 8;
+  IMAGE = 9;
+}
+message VariableDataValuesEntry {
+  GUID modeID = 1;
+  VariableData variableData = 2;
+}
+message VariableDataValues {
+  VariableDataValuesEntry[] entries = 1;
+}
+enum VariableScope {
+  ALL_SCOPES = 0;
+  CORNER_RADIUS = 2;
+  WIDTH_HEIGHT = 3;
+  GAP = 4;
+  FONT_FAMILY = 15;
+  FONT_SIZE = 16;
+}
+message NodeChange {
+  GUID guid = 1;
+  NodePhase phase = 2;
+  ParentIndex parentIndex = 3;
+  NodeType type = 4;
+  string name = 5;
+  string description = 318;
+  string key = 319;
+  uint styleID = 49;
+  StyleType styleType = 163;
+  string version = 171;
+  string sortPosition = 320;
+  bool isOverrideOverTextStyle = 376;
+  SemanticWeight semanticWeight = 374;
+  StyleId styleIdForFill = 332;
+  StyleId styleIdForStrokeFill = 333;
+  StyleId styleIdForText = 334;
+  StyleId styleIdForEffect = 335;
+  bool isStateGroup = 225;
+  StateGroupPropertyValueOrder[] stateGroupPropertyValueOrders = 238;
+  string sharedSymbolVersion = 126;
+  string sourceLibraryKey = 395;
+  string componentKey = 216;
+  ComponentPropDef[] componentPropDefs = 266;
+  ComponentPropRef[] componentPropRefs = 267;
+  SymbolData symbolData = 113;
+  NodeChange[] derivedSymbolData = 125;
+  GUID overriddenSymbolID = 143;
+  ComponentPropAssignment[] componentPropAssignments = 268;
+  GUIDPath guidPath = 111;
+  float fontSize = 21;
+  TextAlignHorizontal textAlignHorizontal = 32;
+  TextAlignVertical textAlignVertical = 33;
+  TextCase textCase = 34;
+  TextDecoration textDecoration = 35;
+  Number lineHeight = 40;
+  FontName fontName = 41;
+  TextData textData = 42;
+  Number letterSpacing = 165;
+  TextTruncation textTruncation = 280;
+  bool visible = 6;
+  bool locked = 7;
+  float opacity = 8;
+  BlendMode blendMode = 9;
+  Vector size = 11;
+  Matrix transform = 12;
+  float[] dashPattern = 13;
+  bool mask = 16;
+  MaskType maskType = 317;
+  float cornerRadius = 20;
+  float strokeWeight = 26;
+  StrokeAlign strokeAlign = 29;
+  StrokeCap strokeCap = 30;
+  Paint[] fillPaints = 38;
+  Paint[] strokePaints = 39;
+  Effect[] effects = 43;
+  Color backgroundColor = 50;
+  Path[] fillGeometry = 51;
+  float rectangleTopLeftCornerRadius = 145;
+  float rectangleTopRightCornerRadius = 146;
+  float rectangleBottomLeftCornerRadius = 147;
+  float rectangleBottomRightCornerRadius = 148;
+  float borderTopWeight = 295;
+  float borderBottomWeight = 296;
+  float borderLeftWeight = 297;
+  float borderRightWeight = 298;
+  bool borderStrokeWeightsIndependent = 299;
+  ConstraintType horizontalConstraint = 28;
+  StackMode stackMode = 105;
+  float stackSpacing = 107;
+  float stackHorizontalPadding = 209;
+  float stackVerticalPadding = 210;
+  StackSize stackPrimarySizing = 229;
+  StackJustify stackPrimaryAlignItems = 230;
+  StackAlign stackCounterAlignItems = 231;
+  float stackChildPrimaryGrow = 232;
+  float stackPaddingRight = 233;
+  float stackPaddingBottom = 234;
+  StackCounterAlign stackChildAlignSelf = 236;
+  StackPositioning stackPositioning = 269;
+  bool stackReverseZIndex = 271;
+  StackWrap stackWrap = 323;
+  float stackCounterSpacing = 324;
+  OptionalVector minSize = 325;
+  OptionalVector maxSize = 326;
+  GUIDPositionMap gridRows = 435;
+  GUIDPositionMap gridColumns = 436;
+  float gridRowGap = 437;
+  float gridColumnGap = 438;
+  GUID gridRowAnchor = 439;
+  GUID gridColumnAnchor = 440;
+  uint gridRowSpan = 441;
+  uint gridColumnSpan = 442;
+  GUIDGridTrackSizeMap gridColumnsSizing = 474;
+  GUIDGridTrackSizeMap gridRowsSizing = 475;
+  GridChildAlign gridChildVerticalAlign = 476;
+  GridChildAlign gridChildHorizontalAlign = 477;
+  GUID transitionNodeID = 139;
+  ConnectionType connectionType = 182;
+  InteractionType interactionType = 187;
+  PrototypeInteraction[] prototypeInteractions = 226;
+  bool backgroundEnabled = 15;
+  ConstraintType verticalConstraint = 37;
+  ExportSettings[] exportSettings = 45;
+  TextAutoResize textAutoResize = 46;
+  bool frameMaskDisabled = 115;
+  bool resizeToFit = 117;
+  BooleanOperation booleanOperation = 36;
+  uint count = 10;
+  float starInnerScale = 24;
+  ArcData arcData = 195;
+  VectorData vectorData = 48;
+  bool internalOnly = 142;
+  ScrollDirection scrollDirection = 159;
+  NavigationType navigationType = 197;
+  GUID overrideKey = 213;
+  StackSize stackCounterSizing = 221;
+  VariableData variableData = 306;
+  VariableDataMap variableConsumptionMap = 307;
+  VariableModeBySetMap variableModeBySetMap = 316;
+  VariableSetMode[] variableSetModes = 312;
+  VariableSetID variableSetID = 313;
+  VariableResolvedDataType variableResolvedType = 314;
+  VariableDataValues variableDataValues = 315;
+  VariableScope[] variableScopes = 353;
+}
+struct Blob {
+  byte[] bytes;
+}
+message Message {
+  MessageType type = 1;
+  uint sessionID = 2;
+  uint ackID = 3;
+  NodeChange[] nodeChanges = 4;
+  Blob[] blobs = 6;
+}

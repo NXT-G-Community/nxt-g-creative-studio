@@ -1,0 +1,41 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "launcher",
+  "description": "Local launcher UI only. Each Penpot window receives its own, much smaller capability at runtime.",
+  "local": true,
+  "windows": [
+    "launcher"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "opener:allow-reveal-item-in-dir",
+    "allow-list-workspaces",
+    "allow-save-workspace",
+    "allow-delete-workspace",
+    "allow-clear-workspace-data",
+    "allow-check-server-health",
+    "allow-open-workspace",
+    "allow-open-offline-studio",
+    "allow-list-local-fonts",
+    "allow-analyze-fig-libraries",
+    "allow-import-fig-file",
+    "allow-take-opened-files",
+    "allow-import-penpot-offline",
+    "allow-mcp-status",
+    "allow-mcp-client-config",
+    "allow-app-info",
+    "allow-change-settings",
+    "allow-claude-seen",
+    "allow-update-status",
+    "allow-check-for-update",
+    "allow-update-later",
+    "allow-install-update",
+    "allow-launcher-ready"
+  ]
+}

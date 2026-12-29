@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-drop-design"
+description = "Enables the drop_design command without any pre-configured scope."
+commands.allow = ["drop_design"]
+
+[[permission]]
+identifier = "deny-drop-design"
+description = "Denies the drop_design command without any pre-configured scope."
+commands.deny = ["drop_design"]

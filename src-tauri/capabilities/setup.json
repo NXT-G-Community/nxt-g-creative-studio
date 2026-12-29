@@ -1,0 +1,28 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "setup",
+  "description": "The window that installs, updates and removes the program. It only exists when the program was started for that.",
+  "local": true,
+  "windows": [
+    "setup"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-minimize",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "allow-setup-info",
+    "allow-setup-folder",
+    "allow-setup-running",
+    "allow-setup-close-app",
+    "allow-setup-install",
+    "allow-setup-cancel",
+    "allow-setup-finish",
+    "allow-setup-details",
+    "allow-setup-uninstall",
+    "allow-setup-apply",
+    "allow-setup-license",
+    "allow-setup-ready",
+    "allow-setup-quit"
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-setup-quit"
+description = "Enables the setup_quit command without any pre-configured scope."
+commands.allow = ["setup_quit"]
+
+[[permission]]
+identifier = "deny-setup-quit"
+description = "Denies the setup_quit command without any pre-configured scope."
+commands.deny = ["setup_quit"]

@@ -1,0 +1,20 @@
+/* the presentation: our parts lie over the page of the engine, which plays the screens in the room they leave (see PAGE in present.js) */
+.ui > .present { position: fixed; inset: 0; z-index: 2; pointer-events: none; } .present :is(.show-bar, .show-list, .show-page, .show-wait) { position: fixed; pointer-events: auto; } .ui[data-mode='show'] > .pins { inset: 40px 0 0 0; } .ui.screens[data-mode='show'] > .pins { left: 240px; } .ui.full[data-mode='show'] > .pins { inset: 0; }
+
+/* the bar */
+.present .show-bar { inset: 0 0 auto 0; z-index: 1; height: 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 0 8px; background: var(--bar); transition: transform .2s ease-out; } .present .show-bar:empty { display: none; }
+.ui.full .show-bar { box-shadow: var(--e3); } .ui.idle .show-bar { transform: translateY(calc(-100% - 12px)); }
+.show-bar > div { min-width: 0; display: flex; align-items: center; gap: 4px; } .show-bar .does-of { justify-content: flex-end; } .show-bar b { flex: 0 1 auto; margin-left: 8px; font-weight: 500; } .show-bar .one { padding: 0 8px; } .show-bar .count { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; } .show-bar .btn { flex: none; margin-left: 4px; }
+.show-bar .ib:hover:not(:disabled, .on), .chooser:hover:not(:disabled) { background: var(--bg3); } .chooser { min-width: 0; height: 24px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 8px; border-radius: 5px; } .chooser > .cut { max-width: 200px; } .chooser > .ic { color: var(--soft); } .chooser.zoom { flex: none; font-variant-numeric: tabular-nums; }
+@media (max-width: 820px) { .show-bar .one, .chooser.soft { display: none; } .chooser > .cut { max-width: 96px; } }
+
+/* the screens */
+.present .show-list { inset: 40px auto 0 0; width: 240px; display: flex; background: var(--bg); box-shadow: inset -1px 0 0 var(--line); } .present .show-list:empty { display: none; } .show-list > nav { padding: 8px 9px 8px 8px; display: flex; flex-direction: column; gap: 4px; }
+.screen-of { flex: none; padding: 8px 7px 8px 8px; display: flex; flex-direction: column; gap: 6px; border-radius: 8px; } .screen-of:hover { background: var(--hover); } .screen-of.on { background: var(--chosen); } .screen-of:focus-visible { box-shadow: inset 0 0 0 1px var(--focus); }
+.shot { position: relative; display: block; width: 208px; height: 120px; border-radius: 6px; overflow: hidden; background: #F4F7F6; contain: strict; pointer-events: none; } .shot::after { content: ''; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px #0000001a; } .on > .shot { box-shadow: 0 0 0 2px var(--focus); }
+.says { display: flex; align-items: center; gap: 6px; min-width: 0; } .on > .says .cut { font-weight: 500; } .said-of { flex: none; display: flex; align-items: center; gap: 4px; }
+
+/* waiting, and nothing to play */
+.present .show-page { inset: 40px 0 0 0; display: flex; padding: 24px; background: var(--bg); font-size: 13px; line-height: 20px; animation: show .2s; } .present .show-page.whole { inset: 0; } .show-page p { max-width: 400px; } .show-page .btn { height: 32px; padding: 0 16px; border-radius: 16px; font-size: 13px; }
+.present .show-wait { inset: 40px 0 0 0; background: #17171B; } .show-wait canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; } .show-wait:not(.later) .turn, .show-wait.later :is(canvas, .opening-of) { display: none; }
+.present .show-wait.later { display: flex; align-items: center; justify-content: center; background: #26262B; } .ui.screens .show-wait.later { left: 240px; } .show-wait .turn { width: 24px; height: 24px; border-color: #ffffff26; border-top-color: #F5F2EB; animation: turn .8s linear infinite, show .2s .4s backwards; }

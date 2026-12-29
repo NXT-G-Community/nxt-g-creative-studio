@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-setup-running"
+description = "Enables the setup_running command without any pre-configured scope."
+commands.allow = ["setup_running"]
+
+[[permission]]
+identifier = "deny-setup-running"
+description = "Denies the setup_running command without any pre-configured scope."
+commands.deny = ["setup_running"]

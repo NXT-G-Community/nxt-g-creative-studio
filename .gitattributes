@@ -1,0 +1,6 @@
+# Tests and embedded scripts compare bytes, so Git for Windows must not change line endings.
+* text=auto eol=lf
+*.gz binary
+*.png binary
+*.ico binary
+*.kiwi -text

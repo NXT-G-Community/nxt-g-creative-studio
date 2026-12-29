@@ -1,0 +1,13 @@
+/* the bar at the top */
+.bar { display: flex; align-items: center; gap: 4px; padding: 0 8px 0 14px; }
+.bar .mark { width: 20px; margin-right: 8px; flex: none; color: var(--text); }
+.bar > .ib:hover:not(:disabled), .bar > .ib:active:not(:disabled) { background: var(--bg3); }
+.tabs { display: flex; gap: 4px; min-width: 0; overflow: auto hidden; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 1 168px; width: 168px; min-width: 72px; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 8px; border-radius: 8px; color: var(--soft); container-type: inline-size; touch-action: none; }
+.tab > .cut { flex: 1; } .tab > .ic { flex: none; } .tab:hover { background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.tab.on { background: var(--bg); color: var(--text); font-weight: 500; box-shadow: var(--e1); } .tab.on > .ic { color: var(--accenttext); }
+.tab .x { width: 20px; height: 20px; flex: none; display: none; align-items: center; justify-content: center; border-radius: 5px; color: var(--soft); } .tab:hover .x, .tab.on .x { display: flex; } .tab .x:hover { background: var(--bg3); color: var(--text); }
+@container (max-width: 84px) { .tab > .ic { display: none; } }
+.tab.busy .x, .tab.busy:hover .x { display: none; } .tab.held { z-index: 1; background: var(--bg); } .tabs:has(.held) .tab { transition: transform .1s ease-out; }
+.turn { width: 12px; height: 12px; margin: 0 2px; flex: none; border-radius: 50%; border: 1.5px solid var(--bg3); border-top-color: var(--accenttext); animation: turn .8s linear infinite; } @keyframes turn { to { transform: rotate(1turn); } }
+.trouble { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; color: var(--warn); }

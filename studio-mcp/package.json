@@ -1,0 +1,11 @@
+{
+  "name": "nxt-g-creative-studio-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that draws in Penpot files on the server, without a browser",
+  "type": "module",
+  "private": true,
+  "license": "MPL-2.0",
+  "engines": { "node": ">=22.18" },
+  "scripts": { "start": "node src/server.mjs", "test": "node --test test/*.test.mjs" },
+  "dependencies": { "@modelcontextprotocol/node": "^2.1.2", "@modelcontextprotocol/server": "^2.4.0", "zod": "^4.6.7" }
+}

@@ -1,0 +1,12 @@
+/* The toolbar, and the list of shortcuts. Centred with margins: half a pixel would make the icons unsharp. */
+.tools { left: 0; right: 0; margin: 0 auto; transform: none; width: max-content; height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 24px; background: var(--bg); box-shadow: var(--e3); }
+.tools > div { display: flex; } .tools hr { width: 1px; height: 48px; margin: 0; background: var(--line); }
+.tool { position: relative; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 16px; }
+.tool:hover { background: var(--bg2); } .tool:active { background: var(--bg3); } .tool.on { background: var(--brand); color: var(--onbrand); }
+.tools .more { width: 16px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--soft); } .tools .more:hover { background: var(--bg2); color: var(--text); }
+.dot { position: absolute; right: 5px; top: 5px; width: 6px; height: 6px; border-radius: 3px; background: var(--faint); box-shadow: 0 0 0 2px var(--bg); } .tool:hover .dot { box-shadow: 0 0 0 2px var(--bg2); }
+.dot.connected { background: var(--good); } .dot.connecting { background: var(--warn); animation: connecting 1s ease-in-out infinite alternate; } @keyframes connecting { to { opacity: .3; } }
+
+.sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 8px 16px 12px; }
+.sheet section + section { margin-top: 16px; } .sheet b { display: block; height: 24px; line-height: 24px; font-weight: 500; }
+.sheet p { margin: 0; height: 20px; display: flex; align-items: center; justify-content: space-between; gap: 8px; white-space: nowrap; color: var(--soft); } .sheet kbd { color: var(--text); }

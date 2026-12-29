@@ -1,0 +1,69 @@
+/* Our own editor: colours, type and the parts of kit.js. The panels have files of their own.
+   Everything lives in a shadow root, so none of this touches the page and none of the page touches this. */
+:host { all: initial; }
+*, *::before, *::after { box-sizing: border-box; }
+.ui {
+  --bg: #1E1E23; --bg2: #29292F; --bg3: #37373F; --thumb: #4A4A54; --bar: #131316; --canvas: #131316; --hover: #29292F; --chosen: #2C3257; --chosen2: #242842;
+  --text: #F3F1EC; --soft: #B1AFA8; --faint: #84827C; --line: #2E2E35; --edge: #37373F; --focus: #8E9CEB; --brand: #F5F2EB; --brand2: #FFFFFF; --onbrand: #17171B;
+  --accent: #6B7CDC; --accenttext: #B2BCF3; --comp: #C5BBE6; --compsel: #342F4A; --good: #A3CDB5; --warn: #E2C48F; --danger: #B4574B; --dangertext: #E7ACA3;
+  --menu: #29292F; --menuhover: #3F3F49; --menuline: #3F3F49; --onmenu: #FFFFFF; --onmenusoft: #A9A7A0;
+  --e1: 0 1px 3px #0000001f, 0 0 1px #0000002e; --e3: 0 0 0 1px #37373F, 0 5px 14px #00000059; --e5: 0 0 0 1px #3F3F49, 0 12px 28px #0000006b;
+  --mono: 'NX Mono', 'Studio Mono', ui-monospace, monospace;
+  position: fixed; inset: 0; pointer-events: none; color: var(--text); font: 400 11px/16px 'NX Sans', 'Segoe UI', sans-serif; letter-spacing: .05px; -webkit-font-smoothing: antialiased; user-select: none; cursor: default; color-scheme: dark;
+}
+.ui.light {
+  --bg: #FFFFFF; --bg2: #F6F5F1; --bg3: #E9E6DF; --thumb: #CFCBC2; --bar: #EAE7E0; --canvas: #EDECE8; --hover: #F6F5F1; --chosen: #E7E9F5; --chosen2: #F4F5FB;
+  --text: #17171B; --soft: #64625C; --faint: #918E86; --line: #E9E6DF; --edge: #E3E0D8; --focus: #3A4DB5; --brand: #17171B; --brand2: #37373F; --onbrand: #FFFFFF;
+  --accent: #3A4DB5; --accenttext: #3143A3; --comp: #54468A; --compsel: #EFECF6; --good: #36614A; --warn: #75541D; --danger: #A3453A; --dangertext: #8B382E;
+  --menu: #1E1E23; --menuhover: #3A3A43; --menuline: #3A3A43; --e3: 0 5px 12px #00000021, 0 1px 3px #0000001a, 0 0 1px #00000033; --e5: 0 10px 24px #0000002e, 0 2px 5px #00000026, 0 0 1px #00000040; color-scheme: light;
+}
+.ui > *, .above > * { pointer-events: auto; }
+.ui > .above { pointer-events: none; position: fixed; inset: 0; z-index: 9; }
+button { all: unset; box-sizing: border-box; cursor: default; }
+button:focus-visible, .check:focus-visible .box { box-shadow: 0 0 0 1px var(--focus); }
+button:disabled { opacity: .4; }
+input { all: unset; min-width: 0; flex: 1; width: 100%; color: inherit; font: inherit; letter-spacing: inherit; cursor: text; user-select: text; }
+input::placeholder { color: var(--faint); } input::selection { background: color-mix(in srgb, var(--focus) 45%, transparent); }
+hr { all: unset; display: block; height: 1px; margin: 8px 0; background: var(--line); }
+.ic { display: inline-flex; flex: none; } svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; } svg .solid { fill: currentColor; stroke: none; }
+.soft { color: var(--soft); } .strong { font-weight: 500; } .cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .grow { flex: 1; min-width: 0; }
+.scroll { overflow: hidden auto; } .scroll::-webkit-scrollbar, .rows::-webkit-scrollbar { width: 8px; height: 8px; background: none; } .scroll::-webkit-scrollbar-corner { background: none; } /* without arrows, which Windows would draw */
+.scroll::-webkit-scrollbar-thumb, .rows::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 4px; background: transparent content-box; } .scroll:hover::-webkit-scrollbar-thumb { background-color: var(--thumb); } .rows::-webkit-scrollbar-thumb { background-color: #ffffff40; }
+
+/* buttons */
+.ib { width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--text); }
+.ib:hover:not(:disabled) { background: var(--bg2); } .ib:active:not(:disabled) { background: var(--bg3); } .ib.on { background: var(--chosen); color: var(--accenttext); } .ib.small { width: 16px; } .ib.quiet { color: var(--soft); }
+.btn { height: 24px; padding: 0 10px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-weight: 500; white-space: nowrap; }
+.btn.wide { width: 100%; } .btn.primary { background: var(--brand); color: var(--onbrand); } .btn.primary:hover { background: var(--brand2); } .btn.secondary { box-shadow: inset 0 0 0 1px var(--edge); } .btn.secondary:hover, .btn.quiet:hover { background: var(--bg2); } .btn.danger { background: var(--danger); color: #fff; }
+.seg { display: flex; height: 24px; flex: 1; min-width: 0; border-radius: 5px; background: var(--bg2); }
+.seg button { flex: 1; min-width: 0; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 5px; color: var(--soft); padding: 0 6px; } .seg button:hover { color: var(--text); } .seg button.on { background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--edge); }
+.check { display: inline-flex; align-items: center; gap: 8px; height: 24px; } .box { width: 14px; height: 14px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--faint); } .check[aria-checked='true'] .box, .check[aria-checked='mixed'] .box { background: var(--brand); color: var(--onbrand); box-shadow: none; }
+
+/* fields */
+.num, .txt, .sel { height: 24px; min-width: 0; flex: 1; display: flex; align-items: center; border-radius: 5px; background: var(--bg2); box-shadow: inset 0 0 0 1px transparent; font-variant-numeric: tabular-nums; }
+.num:hover, .txt:hover, .sel:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--edge); } .num.live, .txt.live, .sel:focus-visible { box-shadow: inset 0 0 0 1px var(--focus); }
+.num .lead { width: 24px; height: 24px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--soft); cursor: ew-resize; touch-action: none; } .num input { padding-right: 6px; } .num input:disabled { color: var(--faint); cursor: default; }
+.num.token { background: var(--compsel); color: var(--comp); }
+.txt { padding: 0 8px; gap: 6px; } .txt .lead { display: flex; color: var(--soft); } .txt .lead[hidden] { display: none; } .txt.mono input { font-family: var(--mono); } .txt.bare { background: none; }
+.area { height: auto; min-height: 24px; padding: 4px 8px; } textarea { all: unset; flex: 1; min-width: 0; width: 100%; max-height: 160px; overflow: hidden auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; letter-spacing: inherit; cursor: text; user-select: text; } textarea::placeholder { color: var(--faint); } textarea::selection { background: color-mix(in srgb, var(--focus) 45%, transparent); }
+.sel { padding: 0 4px 0 8px; gap: 6px; } .sel > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sel .ic:last-child { color: var(--soft); }
+
+/* menus, pop-ups, questions, messages */
+.menu { position: fixed; min-width: 200px; max-width: 320px; max-height: calc(100vh - 16px); display: flex; flex-direction: column; padding: 8px 0; border-radius: 12px; background: var(--menu); color: var(--onmenu); box-shadow: var(--e5); outline: none; animation: rise .09s ease-out; }
+.rows { overflow: hidden auto; padding: 0 8px; } .menu hr { margin: 8px -8px; background: var(--menuline); }
+.mi { height: 24px; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 4px; border-radius: 5px; white-space: nowrap; } .mi.on:not(.off) { background: var(--menuhover); } .mi.off { opacity: .4; } .mi.danger { color: #E7ACA3; } .tick { width: 18px; flex: none; display: flex; } .what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-right: 16px; } kbd { font: inherit; color: var(--onmenusoft); }
+.menu .find { flex: none; margin: 0 8px 8px; background: #ffffff12; } .more { padding: 6px 8px; color: var(--onmenusoft); }
+.pop { position: fixed; border-radius: 14px; background: var(--bg); box-shadow: var(--e5); animation: rise .09s ease-out; } .pop > header { height: 40px; display: flex; align-items: center; padding: 0 8px 0 16px; border-bottom: 1px solid var(--line); touch-action: none; } .pop > header b { flex: 1; font-weight: 500; } .pop > .body { padding: 8px 0; max-height: calc(100vh - 80px); overflow: hidden auto; scrollbar-width: none; }
+.veil { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #0b0b0d80; outline: none; animation: show .12s; } .ask { width: 360px; padding: 20px; border-radius: 16px; background: var(--bg); box-shadow: var(--e5); } .ask h2 { margin: 0 0 8px; font: 500 16px/24px 'NX Sans', sans-serif; } .ask p { margin: 0 0 20px; font-size: 13px; line-height: 20px; color: var(--soft); } .ask footer { display: flex; justify-content: flex-end; gap: 8px; } .ask .btn { height: 32px; padding: 0 16px; border-radius: 16px; font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: 480px; padding: 8px 12px; border-radius: 12px; background: var(--menu); color: var(--onmenu); box-shadow: var(--e3); animation: show .15s; } .toast.bad { color: #E7ACA3; } .toast button { font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.tip { position: fixed; padding: 4px 8px; border-radius: 5px; background: #17171B; color: #fff; box-shadow: var(--e3); white-space: nowrap; pointer-events: none; animation: show .1s; } .tip kbd { margin-left: 8px; }
+@keyframes rise { from { opacity: 0; transform: translateY(-3px); } } @keyframes show { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* where the panels are */
+.bar { position: fixed; inset: 0 0 auto 0; height: 40px; background: var(--bar); z-index: 3; }
+.left, .right { position: fixed; top: 40px; bottom: 0; width: 240px; display: flex; flex-direction: column; background: var(--bg); z-index: 2; } .left { left: 0; border-right: 1px solid var(--edge); } .right { right: 0; border-left: 1px solid var(--edge); }
+.hold, .hold > * { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ui > .rulers, .ui > .handles, .ui > .pins { position: fixed; inset: 40px 240px 0 240px; z-index: 1; overflow: hidden; pointer-events: none; } .ui.closed > :is(.rulers, .handles, .pins) { left: 0; right: 0; } .ui.pans > :is(.rulers, .handles, .pins) * { pointer-events: none !important; }
+.tools { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 2; }
+.ui.closed .left, .ui.closed .right { display: none; }

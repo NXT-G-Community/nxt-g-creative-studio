@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Offline Studio</title>
+<style nonce="{{nonce}}">
+:root {
+  color-scheme: dark;
+  --bg: #101014; --surface: #18181d; --hover: #26262e; --line: #2b2b34; --field-line: #737384;
+  --text: #ededf2; --muted: #ababb9; --focus: #9cc2ff; --accent: #7ce5c8; --on-accent: #0b2a22;
+  --bad: #ff9a94; --danger-fill: #b3322b;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Liberation Sans", sans-serif;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: 20px; font-weight: 600; }
+h2 { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 20px; }
+header h1 { flex: 1; }
+button, .button {
+  font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 6px;
+  min-height: 32px; padding: 4px 12px; cursor: pointer; white-space: nowrap;
+}
+button:hover, .button:hover { background: var(--hover); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.danger { background: var(--danger-fill); border-color: var(--danger-fill); }
+:focus-visible, .button:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.note { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 28px; color: var(--muted); }
+.note strong { color: var(--text); font-weight: 600; }
+.note summary { cursor: pointer; color: var(--text); }
+.note ol { margin: 10px 0 0; padding-left: 20px; }
+.note code { color: var(--text); overflow-wrap: anywhere; font: 13px/1.5 "Cascadia Mono", Consolas, ui-monospace, monospace; }
+section { margin-bottom: 28px; }
+.head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.head h2 { flex: 1; }
+ul { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 8px; }
+li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; }
+li + li { border-top: 1px solid var(--line); }
+li .name { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+li time { color: var(--muted); font-size: 13px; }
+.empty { color: var(--muted); padding: 14px 16px; background: var(--surface); border-radius: 8px; }
+section.drop ul, section.drop .empty { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.button { position: relative; display: inline-flex; align-items: center; }
+#status { min-height: 21px; margin-bottom: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#status.bad { color: var(--bad); }
+dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 20px; width: min(420px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog p { margin-top: 8px; color: var(--muted); overflow-wrap: anywhere; }
+dialog label { display: block; margin-top: 12px; color: var(--muted); }
+dialog input {
+  display: block; width: 100%; margin-top: 4px; min-height: 36px; padding: 6px 10px; font: inherit;
+  color: var(--text); background: var(--bg); border: 1px solid var(--field-line); border-radius: 6px;
+}
+dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Local Offline Studio</h1>
+    <button id="new-project" type="button">New project</button>
+  </header>
+  <details class="note">
+    <summary>Your files are stored on this computer. To edit them here, install the Penpot editor.</summary>
+    <ol>
+      <li><span>On a computer with Docker, run <code>scripts/fetch-offline-frontend.ps1</code> (Windows) or
+        <code>scripts/fetch-offline-frontend.sh</code> (macOS, Linux) from the NXT-G Creative Studio source folder.</span></li>
+      <li><span>Copy the resulting <code>penpot-frontend</code> folder to <code>{{folder}}</code>.</span></li>
+      <li><span>Restart NXT-G Creative Studio and open the offline workspace again.</span></li>
+    </ol>
+  </details>
+  <p id="status" role="status"></p>
+  <div id="projects"></div>
+</main>
+<dialog id="dialog">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <label id="dialog-field">Name<input id="dialog-name" maxlength="250" autocomplete="off"></label>
+    <div class="actions">
+      <button type="button" id="dialog-cancel">Cancel</button>
+      <button type="submit" id="dialog-ok" class="primary"></button>
+    </div>
+  </form>
+</dialog>
+<script nonce="{{nonce}}">
+"use strict";
+const CHUNK = 16 * 1024 * 1024;
+const $ = (id) => document.getElementById(id);
+
+function element(tag, properties = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), properties);
+  node.append(...children);
+  return node;
+}
+
+function say(text, bad = false) {
+  $("status").textContent = text;
+  $("status").classList.toggle("bad", bad);
+}
+
+async function rpc(method, params = {}) {
+  const read = method.startsWith("get-");
+  const query = read ? `?${new URLSearchParams(params)}` : "";
+  const form = params instanceof FormData;
+  const response = await fetch(`/api/main/methods/${method}${query}`, {
+    method: read ? "GET" : "POST",
+    headers: { accept: "application/json", ...(read || form ? {} : { "content-type": "application/json" }) },
+    body: read ? undefined : form ? params : JSON.stringify(params),
+  });
+  const text = await response.text();
+  const body = text ? JSON.parse(text) : null;
+  if (!response.ok) throw new Error(body?.hint ?? `The local server answered ${response.status}.`);
+  return body;
+}
+
+// Runs one action at a time and always shows how it ended.
+let busy = false;
+async function run(doing, done, action) {
+  if (busy) return;
+  busy = true;
+  say(doing);
+  try {
+    await action();
+    await load();
+    say(done);
+  } catch (error) {
+    say(`${error.message}`, true);
+  } finally {
+    busy = false;
+  }
+}
+
+function ask({ title, text = "", value = null, ok, danger = false }) {
+  $("dialog-title").textContent = title;
+  $("dialog-text").textContent = text;
+  $("dialog-text").hidden = !text;
+  $("dialog-field").hidden = value === null;
+  $("dialog-name").value = value ?? "";
+  $("dialog-ok").textContent = ok;
+  $("dialog-ok").className = danger ? "danger" : "primary";
+  const dialog = $("dialog");
+  dialog.returnValue = "";
+  dialog.showModal();
+  if (value !== null) $("dialog-name").select();
+  return new Promise((resolve) => {
+    dialog.addEventListener("close", () => {
+      const name = $("dialog-name").value.trim();
+      resolve(dialog.returnValue !== "ok" ? null : value === null ? true : name || null);
+    }, { once: true });
+  });
+}
+$("dialog").querySelector("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  $("dialog").close("ok");
+});
+$("dialog-cancel").addEventListener("click", () => $("dialog").close());
+
+async function finished(job) {
+  while (job.status === "running" || job.status === "pending") {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    job = await rpc("get-job", { id: job.id });
+  }
+  if (job.status !== "completed") throw new Error(job.error?.hint ?? "The operation did not finish.");
+  return job.result;
+}
+
+async function importFile(projectId, file) {
+  const total = Math.max(1, Math.ceil(file.size / CHUNK));
+  const { sessionId } = await rpc("create-upload-session", { totalChunks: total });
+  for (let index = 0; index < total; index += 1) {
+    const form = new FormData();
+    form.append("session-id", sessionId);
+    form.append("index", String(index));
+    form.append("content", file.slice(index * CHUNK, (index + 1) * CHUNK), "chunk");
+    await rpc("upload-chunk", form);
+  }
+  await finished(await rpc("create-import-binfile-job", { uploadId: sessionId, params: { projectId, name: file.name } }));
+}
+
+function importAll(project, files) {
+  const list = [...files];
+  if (!list.length) return;
+  run(`Importing ${list.map((file) => file.name).join(", ")}`, "Import finished.", async () => {
+    for (const file of list) await importFile(project.id, file);
+  });
+}
+
+async function exportFile(file) {
+  const job = await rpc("create-export-binfile-job", { params: { fileIds: [file.id], exportType: "include-libraries" } });
+  const result = await finished(job);
+  const name = file.name.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_");
+  element("a", { href: result.resourceUri, download: `${name}.penpot` }).click();
+}
+
+function fileRow(file) {
+  const button = (label, action) => {
+    const node = element("button", { type: "button", textContent: label });
+    node.setAttribute("aria-label", `${label} ${file.name}`);
+    node.addEventListener("click", action);
+    return node;
+  };
+  const time = element("time", { dateTime: file.modifiedAt, textContent: new Date(file.modifiedAt).toLocaleString() });
+  return element("li", {},
+    element("span", { className: "name", textContent: file.name }), time,
+    button("Export", () => run(`Exporting ${file.name}`, `${file.name} was exported to your downloads.`, () => exportFile(file))),
+    button("Rename", async () => {
+      const name = await ask({ title: "Rename file", value: file.name, ok: "Rename" });
+      if (name && name !== file.name) run("Renaming", "File renamed.", () => rpc("rename-file", { id: file.id, name }));
+    }),
+    button("Delete", async () => {
+      const text = `${file.name} will be deleted. Export it first if you may need it again.`;
+      if (await ask({ title: "Delete file", text, ok: "Delete file", danger: true })) {
+        run("Deleting", "File deleted.", () => rpc("delete-file", { id: file.id }));
+      }
+    }));
+}
+
+function projectSection(project, files) {
+  const input = element("input", { type: "file", accept: ".penpot", multiple: true });
+  input.setAttribute("aria-label", `Import .penpot files into ${project.name}`);
+  input.addEventListener("change", () => { importAll(project, input.files); input.value = ""; });
+  const content = files.length
+    ? element("ul", {}, ...files.map(fileRow))
+    : element("p", { className: "empty", textContent: "No files yet. Import a .penpot file or drop it here." });
+  const section = element("section", {},
+    element("div", { className: "head" },
+      element("h2", { textContent: project.name }),
+      element("label", { className: "button" }, "Import", input)),
+    content);
+  section.addEventListener("dragover", (event) => { event.preventDefault(); section.classList.add("drop"); });
+  section.addEventListener("dragleave", () => section.classList.remove("drop"));
+  section.addEventListener("drop", (event) => {
+    event.preventDefault();
+    section.classList.remove("drop");
+    importAll(project, event.dataTransfer.files);
+  });
+  return section;
+}
+
+async function load() {
+  const [team] = await rpc("get-teams");
+  const projects = await rpc("get-projects", { "team-id": team.id });
+  const files = await Promise.all(projects.map((project) => rpc("get-project-files", { "project-id": project.id })));
+  $("projects").replaceChildren(...projects.map((project, index) => projectSection(project, files[index])));
+  $("new-project").onclick = async () => {
+    const name = await ask({ title: "New project", value: "New project", ok: "Create project" });
+    if (name) run("Creating project", "Project created.", () => rpc("create-project", { teamId: team.id, name }));
+  };
+}
+// A file dropped beside a project must not replace this page.
+addEventListener("dragover", (event) => event.preventDefault());
+addEventListener("drop", (event) => event.preventDefault());
+load().catch((error) => say(`The list of files cannot be loaded: ${error.message}`, true));
+</script>
+</body>
+</html>
