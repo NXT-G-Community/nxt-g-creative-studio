@@ -145,6 +145,8 @@
     ]);
     /** Tasks whose answers do not reach the client, or only with the fields that Rust knows. */
     const NO_WARNINGS = new Set(['page', 'export_node', 'scan_orphans', 'list_libraries', 'relink', 'connect_library']);
+    /** Tasks that change nothing, so there is no undo step to keep apart. */
+    const READS = new Set(['page', 'get_tree', 'get_selection', 'get_tokens', 'inspect', 'scan_orphans', 'list_libraries', 'list_pages', 'open_page', 'export_node', 'connect_library']);
     const MAX_ROLLBACKS = 100;
     const MAX_WARNING_IDS = 50;
     /** After this time a task counts as lost, and the next one may start. */
@@ -155,6 +157,11 @@
     /** Penpot shows its toolbar some time after the file is opened. */
     const TOOLBAR_GRACE = 12_000;
     const SAVE_WAIT = 20_000;
+    /** How long Claude waits for the user to finish a drag or to stop typing, and when the user counts as done. */
+    const DRAG_WAIT = 6_000;
+    const KEY_WAIT = 3_000;
+    /** Penpot and our panels write the last value up to 660 ms after the last key. */
+    const CALM = 700;
     const SERVER_WAIT = 25_000;
 
     // Penpot reads the address of its MCP server from this global. /js/config.js cannot overwrite it.
@@ -198,6 +205,8 @@
       } else if (message.type === 'freeze') {
         // The browser suspends the whole page, so an unanswered heartbeat means nothing.
         session.asked = 0;
+      } else if (message.id === 'written') {
+        claudeWrote();
       } else {
         // The plugin adds all rollbacks since its last answer, whatever this task did, and then forgets them.
         if (Array.isArray(message.rollbacks)) undone = [...undone, ...message.rollbacks].slice(-MAX_ROLLBACKS);
@@ -448,7 +457,74 @@
       } else location.hash = `#/workspace?${place}`;
     }
 
+    // ---- undo. The user and Claude share one history, and a step must never hold work of both.
+
+    /** When the user last did something here, and whether a button is down. */
+    let touched = 0;
+    let pressed = false;
+    let closeStep = () => {};
+    /** Claude's step, while it is open, and whether everything in it is written. */
+    let block;
+    let written = true;
+    // The bridge runs before Penpot's own scripts, so the step is closed before Penpot hears of the same event.
+    // A field of our panels writes its value when it loses the focus, also to another window.
+    for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'keydown', 'keyup', 'beforeinput', 'drop', 'change', 'blur', 'studio-user-writes']) {
+      window.addEventListener(type, (event) => {
+        touched = Date.now();
+        if (type.startsWith('pointer')) pressed = type === 'pointerdown';
+        // A button that is released in another window is never reported here.
+        if (type === 'blur' && event.target === window) pressed = false;
+        closeStep();
+      }, true);
+    }
+
+    /**
+     * Penpot applies some changes, such as tokens, a moment after the operation that asked for them. They stay
+     * in its undo step until the user does something.
+     */
+    async function openStep() {
+      const place = openFile(), asked = Date.now();
+      let released = asked;
+      while (pressed ? Date.now() - asked < DRAG_WAIT : Date.now() - touched < CALM && Date.now() - released < KEY_WAIT) {
+        if (pressed) released = Date.now();
+        await pause(50);
+      }
+      // A drag is one step of the user's own, and a change that Claude makes meanwhile would become part of it.
+      if (pressed) throw new Error('the user is dragging something in this window; nothing was changed. Try again in a moment.');
+      // What names no layer goes onto the page that is open.
+      const now = openFile();
+      if (now?.id !== place?.id || (place?.page && now?.page !== place.page)) throw new Error('the user opened another page or file meanwhile; nothing was changed. Read the canvas again.');
+      // engine.js ends the user's own open steps, and goes on with a text that is being typed when Claude is done.
+      window.dispatchEvent(new Event('studio-claude-starts'));
+      written = false;
+      const history = window.ɵcontext?.history;
+      if (!history || Date.now() - touched < CALM) return;
+      block = history.undoBlockBegin();
+      closeStep = () => {
+        closeStep = () => {};
+        history.undoBlockFinish(block);
+        block = undefined;
+        if (written) claudeWrote();
+      };
+    }
+    /** The plugin says so at once. Its answer comes only when Penpot has saved, which a user who types on puts off. */
+    function claudeWrote() {
+      written = true;
+      if (!block) window.dispatchEvent(new Event('studio-claude-ends'));
+    }
+
     async function runTask(op, args, deadline) {
+      if (READS.has(op)) return askPlugin(op, args, deadline);
+      await openStep();
+      try {
+        return await askPlugin(op, args, deadline);
+      } finally {
+        closeStep();
+        claudeWrote();
+      }
+    }
+
+    async function askPlugin(op, args, deadline) {
       if (!session?.ready) return failure('CANVAS_OFFLINE: Penpot disconnected its MCP plugin.');
       const { tasks } = session;
       const id = randomId();
@@ -830,7 +906,17 @@
       }
     }
 
-    const settle = () => penpot.waitForLayoutUpdate(2_000).catch(() => {});
+    let block;
+    const closeBlock = () => {
+      if (!block) return;
+      penpot.history.undoBlockFinish(block);
+      block = undefined;
+      try {
+        penpot.ui.sendMessage({ type: 'task-response', response: { id: 'written' } });
+      } catch { /* The page learns it from the answer. */ }
+    };
+    /** Everything is written by now, and what the user does while this waits is not part of it. */
+    const settle = () => { closeBlock(); return penpot.waitForLayoutUpdate(2_000).catch(() => {}); };
 
     async function batch({ operations }) {
       list(operations, 'operations').forEach((step, i) => {
@@ -1105,7 +1191,7 @@
       // Penpot saves by itself during long operations, and undoes what the server rejects.
       const rollbacks = watchRollbacks();
       // Everything between begin and finish is one undo step for the user.
-      const block = penpot.history.undoBlockBegin();
+      block = penpot.history.undoBlockBegin();
       try {
         let data;
         if (op === 'batch') data = await batch(input);
@@ -1118,7 +1204,7 @@
         if (nodesIn(data).some((id) => rejected.has(id))) fail('CANVAS_ERROR', 'the operation could not be saved.');
         return { ok: true, data, page: where() };
       } finally {
-        penpot.history.undoBlockFinish(block);
+        closeBlock();
         if (rollbacks) penpot.off(rollbacks);
       }
     } catch (error) {
