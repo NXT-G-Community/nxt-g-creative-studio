@@ -1,3 +1,5 @@
+<img src="src-tauri/icons/icon.png" alt="NXT-G Creative Studio logo" width="96">
+
 # NXT-G Creative Studio
 
 A design studio for your own [Penpot](https://penpot.app) server, as a Windows application. Penpot opens, draws and
