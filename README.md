@@ -7,6 +7,7 @@ saves the files; Home, the editor panels, team pages and presentations are scree
 
 - **Workspaces.** Several servers and accounts side by side, each with its own login.
 - **Editor.** Layers, components, libraries, design tokens, prototype, inspect, comments, versions, presentations.
+- **Light and dark.** Choose a theme, or follow the one of Windows.
 - **Fonts.** The fonts of your computer work in your designs without uploading them.
 - **Import.** `.fig` files become Penpot files on your computer, without a detour through another service.
 - **Work offline.** A studio without a server, for files that stay on your computer.
@@ -21,6 +22,10 @@ saves the files; Home, the editor panels, team pages and presentations are scree
 | Prototype | Presentation |
 |---|---|
 | <img src="docs/images/prototype.png" alt="Two connections between three screens, with the interaction of the chosen picture on the right"> | <img src="docs/images/presentation.png" alt="A presentation of the second screen, with all four screens listed on the left"> |
+
+| Dark theme |
+|---|
+| <img src="docs/images/dark.png" alt="The editor in the dark theme, with the same three screens"> |
 
 These are the real screens of version 2.4.1, pictured in development builds. The team and its designs are samples.
 
