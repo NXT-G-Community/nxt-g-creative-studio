@@ -25,12 +25,13 @@ html:is(.nx-ours, .nx-cover, .nx-show) body.light {
   --color-canvas: #EDECE8; --panel-border-color: #E9E6DF; --overlay-color: #17171b73;
   color-scheme: light;
 }
+/* secondary, tertiary and quaternary draw on the canvas, which is as light or dark as the design, and carry white numbers: no pale ones here. */
 html:is(.nx-ours, .nx-cover, .nx-show) body.default {
   --nx-line: #37373F; --nx-brand: #F5F2EB; --nx-brand-hover: #FFFFFF; --nx-on-brand: #17171B; --nx-focus: #8E9CEB; --nx-danger: #B4574B; --nx-danger-hover: #A24A3F;
   --nx-float: 0 5px 12px #00000059, 0 0 0 1px #2e2e35; --nx-over: 0 10px 24px #00000080, 0 0 0 1px #37373f;
   --color-background-primary: #1E1E23; --color-background-default: #1E1E23; --color-background-secondary: #17171B; --color-background-tertiary: #29292F; --color-background-quaternary: #37373F;
   --color-foreground-primary: #F3F1EC; --color-foreground-secondary: #B1AFA8; --color-foreground-disabled: #84827C; --color-icon-default: #B1AFA8;
-  --color-accent-primary: #B2BCF3; --color-accent-primary-muted: #2C3257; --color-accent-secondary: #C5BBE6; --color-accent-tertiary: #8E9CEB; --color-accent-tertiary-muted: #8e9ceb33; --color-accent-quaternary: #C795A7;
+  --color-accent-primary: #B2BCF3; --color-accent-primary-muted: #2C3257; --color-accent-secondary: #7E6BB4; --color-accent-tertiary: #5C6DD1; --color-accent-tertiary-muted: #8e9ceb33; --color-accent-quaternary: #A35F78;
   --color-accent-select: #8e9ceb33; --color-accent-background-select: #6B7CDC; --color-accent-action: #A79CC6; --color-accent-action-hover: #C5BBE6;
   --color-accent-success: #6FA287; --color-accent-warning: #CFA25C; --color-accent-error: #B4574B; --color-accent-info: #6E9DB6;
   --color-background-error: #422925; --color-background-success: #24382E; --color-background-warning: #3D321E; --color-background-info: #2C3257; --color-foreground-error: #E7ACA3;
