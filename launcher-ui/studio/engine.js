@@ -18,9 +18,9 @@ const Engine = (() => {
     'selection$select_shapes', 'selection$select_all', 'highlight$highlight_shape', 'highlight$dehighlight_shape', 'drawing$select_for_drawing', 'drawing$common$clear_drawing',
     'edition$clear_edition_mode', 'layout$toggle_layout_flag', 'layout$remove_layout_flag', 'layout$set_options_mode', 'zoom$set_zoom', 'zoom$zoom_to_fit_all', 'zoom$zoom_to_selected_shape',
     'pages$create_page', 'pages$delete_page', 'pages$rename_page', 'shape_layout$create_layout', 'shape_layout$remove_layout', 'shape_layout$update_layout',
-    'shape_layout$update_layout_child', 'texts$update_attrs', 'texts$current_text_values', 'texts$current_paragraph_values', 'hide_context_menu']
+    'shape_layout$update_layout_child', 'texts$update_attrs', 'texts$current_text_values', 'texts$current_paragraph_values', 'texts$v2_update_text_shape_content', 'hide_context_menu']
     .map((n) => DW + n).concat(['$app$main$store$emit_BANG_', '$app$main$store$state', '$app$main$data$common$go_to_workspace', '$app$main$data$dashboard$rename_file',
-      '$app$common$uuid$parse', '$app$common$uuid$next', '$app$common$data$ordered_set', '$app$common$types$text$transform_nodes', '$app$main$fonts$fontsdb', '$app$main$refs$permissions',
+      '$app$common$uuid$parse', '$app$common$uuid$next', '$app$common$data$ordered_set', '$app$common$types$text$transform_nodes', '$app$common$types$text$content__GT_text', '$app$main$fonts$fontsdb', '$app$main$refs$permissions',
       '$cljs$core$keyword', '$cljs$core$get', '$cljs$core$assoc', '$cljs$core$dissoc', '$cljs$core$conj', '$cljs$core$to_array', '$cljs$core$map_QMARK_', '$cljs$core$coll_QMARK_',
       '$cljs$core$name', '$cljs$core$seq', '$cljs$core$Keyword', '$cljs$core$keys', '$cljs$core$add_watch', '$cljs$core$_deref', '$cljs$core$PersistentArrayMap$EMPTY', '$cljs$core$PersistentHashSet$EMPTY', '$cljs$core$PersistentVector$fromArray']);
   const FIXED = '$cljs$0core$0IFn$0_invoke$0arity$0';
@@ -220,12 +220,30 @@ const Engine = (() => {
   // ---- Writing -----------------------------------------------------------------------------------------------------
   let open = null, closing = 0;
   /** Everything between begin() and end() becomes one step of undo. Keep it as short as one drag: the engine closes it after 20 s. */
-  function begin() { if (closing) { clearTimeout(closing); finish(); } if (!open) { open = Symbol('nx'); emit(event('undo$start_undo_transaction', open)); } }
+  function begin() { dispatchEvent(new Event('studio-user-writes')); if (closing) { clearTimeout(closing); finish(); } if (!open) { open = Symbol('nx'); emit(event('undo$start_undo_transaction', open)); } }
   const finish = () => { closing = 0; if (open) { emit(event('undo$commit_undo_transaction', open)); open = null; } };
   function end(now) { if (now && open) { clearTimeout(closing); finish(); } else if (open && !closing) closing = setTimeout(finish, 160); } // the engine may still hold back the last value of a drag for a moment
   /** Closes the open step and takes it back, for a drag that is given up. Older steps stay when nothing was written in it. */
   function giveUp() { const some = !!open && list(S('workspace-undo', 'transaction', 'undo-changes')).length > 0; end(true); if (some && !S('workspace-undo', 'transaction')) emit(event('undo$undo')); }
   function together(fn) { const own = !open; if (own) begin(); try { return fn(); } finally { if (own) finish(); } }
+  // Claude writes into the same history (mcp-canvas-bridge.js), and no step may hold work of both, so steps that are still open end before it starts. The engine
+  // keeps one open for as long as a text is edited, which goes on once Claude has written. It notes a text that is typed for the first time only when it is
+  // left, on the step on top, and that one is Claude's by then. So the text is noted here, the way the engine does it, and counts as any other from here on.
+  let typing = null;
+  function note(id) {
+    const content = get(raw(String(id)), 'content'); // the engine would delete a text without any letter
+    if (content && find('$app$common$types$text$content__GT_text', 1)(content).trim()) emit(A[`${DW}texts$v2_update_text_shape_content${FIXED}variadic$$`](id, content, core('seq', vec([kw('finalize?'), true]))));
+  }
+  addEventListener('studio-claude-starts', () => {
+    if (!state) return; end(true); const steps = list(core('keys', S('workspace-undo', 'transactions-pending') ?? map({}))), at = S('workspace-local', 'edition');
+    if (at && row(String(at))?.type === 'text') note(at);
+    typing = steps.find((id) => String(id) === String(at)) ?? null;
+    for (const id of steps) emit(event('undo$commit_undo_transaction', id)); emit((s) => patch(s, { 'workspace-new-text-shapes': null, 'workspace-text-session-geom': null }));
+  });
+  addEventListener('studio-claude-ends', () => {
+    const at = state && S('workspace-local', 'edition'); if (at && !raw(String(at))) emit(event('edition$clear_edition_mode')); // Claude deleted what was open, and the engine would stay in it
+    else if (typing && String(at) === String(typing)) emit(event('undo$start_undo_transaction', typing, kw('timeout'), null)); typing = null;
+  });
   /** `part`: what of a list or a padding is another, so that the engine takes only the token of that off ('none': no token goes). Without it all tokens of what changed go. */
   const change = (which, fn, part) => emit(event('shapes$update_shapes', ids(which), fn, ...(part ? [map({ 'changed-sub-attr': vec([kw(part)]) })] : [])));
   const under = (id) => { const out = []; (function walk(i) { for (const k of children(i)) { out.push(k); walk(k); } })(id); return out; };

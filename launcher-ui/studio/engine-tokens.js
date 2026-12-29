@@ -142,13 +142,13 @@
       const finish = () => { clearTimeout(calm); clearTimeout(late); watcher = null; emit(event('undo$commit_undo_transaction', key)); done(true); for (const go of waiting.splice(0)) go(); }, late = setTimeout(finish, 12000);
       // The state also changes with the pointers of others and with scrolling, which says nothing about steps.
       const look = (s) => { const undo = get(s, 'workspace-undo'); if (undo === last) return; last = undo; const mine = pending(s).filter((k) => !before.has(k)); mine.forEach((k) => met.add(k)); clearTimeout(calm); if (!mine.length) calm = setTimeout(finish, met.size >= n ? 160 : 1500); };
-      watcher = look; emit(event('undo$start_undo_transaction', key)); try { fn(); } catch (e) { say(e); Engine._.tell('error', e); } look(now());
+      watcher = look; dispatchEvent(new Event('studio-user-writes')); emit(event('undo$start_undo_transaction', key)); try { fn(); } catch (e) { say(e); Engine._.tell('error', e); } look(now());
     });
   }
   /** The function, but only once no step is open: it works out what to write from the data as it is by then. One after the other, and not in another file. */
   const inTurn = (fn) => async (...a) => { const file = own(); while (watcher) await new Promise((go) => waiting.push(go)); return own() === file ? fn(...a) : false; };
   /** Runs `fn`, which does several of these things, as one step of undo. */
-  const oneStep = inTurn(async (fn) => { const key = Symbol('nx-tokens-all'); emit(event('undo$start_undo_transaction', key)); try { return await fn(); } finally { emit(event('undo$commit_undo_transaction', key)); } });
+  const oneStep = inTurn(async (fn) => { const key = Symbol('nx-tokens-all'); dispatchEvent(new Event('studio-user-writes')); emit(event('undo$start_undo_transaction', key)); try { return await fn(); } finally { emit(event('undo$commit_undo_transaction', key)); } });
   /**
    * Writes changes of the engine: `steps` are pairs [what to do, how to undo it], each a list of plain objects. `spread`: the values of layers follow.
    * Resolves when all of it is done; the data itself is there at once.
